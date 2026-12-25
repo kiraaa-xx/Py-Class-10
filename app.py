@@ -686,7 +686,10 @@ def _wait_process(run_obj: Dict[str, Any], proc: subprocess.Popen, script_path: 
     with run_obj["lock"]:
         run_obj["done"] = True
         run_obj["returncode"] = rc
-        run_obj["waiting_for_input"] = False
+        # In replay mode the process exits immediately after signalling that the
+        # next input is needed; keep that flag so the response can ask for it.
+        if not run_obj.get("replay_mode"):
+            run_obj["waiting_for_input"] = False
     try:
         if script_path.exists():
             script_path.unlink()
@@ -709,6 +712,10 @@ def api_run_start():
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUNBUFFERED"] = "1"
+    if IS_SERVERLESS:
+        raw_inputs = payload.get("inputs") or []
+        inputs = [str(x)[:2000] for x in raw_inputs[:100]] if isinstance(raw_inputs, list) else []
+        env["PYCLASS_INPUTS"] = json.dumps(inputs)
 
     proc = subprocess.Popen(
         [sys.executable, "-u", str(HARNESS_PATH), str(script_path)],
@@ -732,6 +739,7 @@ def api_run_start():
         "done": False,
         "returncode": None,
         "started_at": time.time(),
+        "replay_mode": IS_SERVERLESS,
     }
 
     with _runs_lock:
@@ -741,9 +749,12 @@ def api_run_start():
             _runs.pop(k, None)
         _runs[run_id] = run_obj
 
-    threading.Thread(target=_stream_stdout, args=(run_obj, proc), daemon=True).start()
-    threading.Thread(target=_stream_stderr, args=(run_obj, proc), daemon=True).start()
-    threading.Thread(target=_wait_process, args=(run_obj, proc, script_path), daemon=True).start()
+    run_obj["stdout_thread"] = threading.Thread(target=_stream_stdout, args=(run_obj, proc), daemon=True)
+    run_obj["stderr_thread"] = threading.Thread(target=_stream_stderr, args=(run_obj, proc), daemon=True)
+    run_obj["wait_thread"] = threading.Thread(target=_wait_process, args=(run_obj, proc, script_path), daemon=True)
+    run_obj["stdout_thread"].start()
+    run_obj["stderr_thread"].start()
+    run_obj["wait_thread"].start()
 
     # Serverless platforms may freeze the instance after the response is sent, so
     # wait for quick programs to finish before replying. Interactive programs
@@ -779,12 +790,25 @@ def api_run_start():
                 if not run_obj["done"]:
                     run_obj["done"] = True
                     run_obj["returncode"] = -9
+        # Let reader threads flush any final bytes/markers before collecting.
+        for key in ("stdout_thread", "stderr_thread", "wait_thread"):
+            try:
+                run_obj[key].join(timeout=0.5)
+            except Exception:
+                pass
         result = _collect_run_output(run_obj, run_id)
         result["ok"] = True
         result["timedOut"] = timed_out
-        if result["done"]:
-            with _runs_lock:
-                _runs.pop(run_id, None)
+        result["snapshot"] = True
+        result["replay"] = True
+        if result["waitingForInput"]:
+            # Process exited on the unanswered input(); the client will replay
+            # the program with the answer appended.
+            result["done"] = False
+            result["returncode"] = None
+            result["sandboxFiles"] = None
+        with _runs_lock:
+            _runs.pop(run_id, None)
         return jsonify(result)
 
     return jsonify({"ok": True, "runId": run_id})

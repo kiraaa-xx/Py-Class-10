@@ -6,6 +6,12 @@ window.PyPlayground = (function () {
   let editor = null;
   let activeRunId = null;
   let pollTimer = null;
+  let replayMode = false;
+  let replayCode = '';
+  let replayInputs = [];
+  let serverStdoutLen = 0;
+  let serverStderrLen = 0;
+  let serverVisualCount = 0;
 
   let curriculum = { lessons: [], questions: [] };
   let selectedLessonId = 'track'; // 'track' = My Track, or a lesson topic id
@@ -680,6 +686,11 @@ window.PyPlayground = (function () {
     lastStdout = '';
     lastStderr = '';
     visualItems = [];
+    replayMode = false;
+    replayInputs = [];
+    serverStdoutLen = 0;
+    serverStderrLen = 0;
+    serverVisualCount = 0;
     const out = document.getElementById('consoleOutput');
     if (out) out.textContent = '';
     const inputForm = document.getElementById('consoleInputForm');
@@ -733,6 +744,7 @@ window.PyPlayground = (function () {
     }
 
     clearOutput();
+    replayCode = code;
     switchBottomTab('console');
     if (isMobileLayout()) {
       setMobilePane('output');
@@ -756,19 +768,15 @@ window.PyPlayground = (function () {
         return;
       }
       // Serverless deployments return the finished program (or first input wait)
-      // directly in the /api/run/start response.
-      if (data.done) {
-        activeRunId = data.runId || null;
+      // directly in the /api/run/start response and replay for later inputs.
+      if (data.replay) {
+        replayMode = true;
+        activeRunId = data.runId || 'replay';
         await applyRunData(data);
         return;
       }
       activeRunId = data.runId;
-      if (data.waitingForInput) {
-        await applyRunData(data);
-        pollTimer = setInterval(pollRun, 200);
-      } else {
-        pollTimer = setInterval(pollRun, 120);
-      }
+      pollTimer = setInterval(pollRun, 120);
     } catch (err) {
       appendConsole('Network error: ' + err.message + '\n', true);
       finishRunUI(1);
@@ -776,19 +784,30 @@ window.PyPlayground = (function () {
   }
 
   async function applyRunData(data) {
-    if (data.stdout) {
-      lastStdout += data.stdout;
-      appendConsole(data.stdout, false);
+    let outText = data.stdout || '';
+    let errText = data.stderr || '';
+    let visuals = data.visuals || [];
+    if (data.snapshot) {
+      outText = outText.slice(serverStdoutLen);
+      serverStdoutLen += outText.length;
+      errText = errText.slice(serverStderrLen);
+      serverStderrLen += errText.length;
+      visuals = visuals.slice(serverVisualCount);
+      serverVisualCount += visuals.length;
     }
-    if (data.stderr) {
-      lastStderr += data.stderr;
-      appendConsole(data.stderr, true);
+    if (outText) {
+      lastStdout += outText;
+      appendConsole(outText, false);
+    }
+    if (errText) {
+      lastStderr += errText;
+      appendConsole(errText, true);
     }
 
-    if (data.visuals && data.visuals.length) {
+    if (visuals.length) {
       const stage = document.getElementById('visualStage');
       if (visualItems.length === 0) stage.innerHTML = '';
-      data.visuals.forEach(v => {
+      visuals.forEach(v => {
         visualItems.push(v);
         const wrap = document.createElement('div');
         wrap.innerHTML = `<div class="muted-xs" style="margin-bottom:4px;text-align:center;">${escapeHtml(v.title || 'Visual Output')}</div>${v.svg}`;
@@ -876,6 +895,29 @@ window.PyPlayground = (function () {
     lastStdout += val + '\n';
     fld.value = '';
     document.getElementById('consoleInputForm').classList.add('hidden');
+    if (replayMode) {
+      replayInputs.push(val);
+      setRunStatus('Running...', 'running');
+      try {
+        const res = await fetch('/api/run/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: replayCode, inputs: replayInputs })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          appendConsole((data.error || 'Could not continue execution') + '\n', true);
+          finishRunUI(1);
+          return;
+        }
+        activeRunId = data.runId || 'replay';
+        await applyRunData(data);
+      } catch (err) {
+        appendConsole('Network error: ' + err.message + '\n', true);
+        finishRunUI(1);
+      }
+      return;
+    }
     await fetch(`/api/run/input/${activeRunId}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -885,6 +927,10 @@ window.PyPlayground = (function () {
 
   async function stopCode() {
     if (!activeRunId) return;
+    if (replayMode) {
+      finishRunUI(1);
+      return;
+    }
     await fetch(`/api/run/stop/${activeRunId}`, { method: 'POST' });
   }
 

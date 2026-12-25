@@ -27,11 +27,31 @@ def _emit_marker(prefix: str, payload: dict) -> None:
 
 
 def _install_interactive_input() -> None:
+    # On serverless deployments a process cannot stay alive between requests.
+    # PYCLASS_INPUTS (JSON list) replays the program with the answers collected
+    # so far. When the list is exhausted, report the prompt and exit cleanly.
+    feed = None
+    raw_feed = os.environ.get("PYCLASS_INPUTS")
+    if raw_feed is not None:
+        try:
+            parsed = json.loads(raw_feed)
+            feed = [str(x) for x in parsed] if isinstance(parsed, list) else []
+        except Exception:
+            feed = []
+    feed_state = {"index": 0}
+
     def custom_input(prompt=""):
         prompt_text = str(prompt) if prompt is not None else ""
         if prompt_text:
             sys.stdout.write(prompt_text)
             sys.stdout.flush()
+        if feed is not None:
+            idx = feed_state["index"]
+            if idx < len(feed):
+                feed_state["index"] = idx + 1
+                return feed[idx]
+            _emit_marker(INPUT_PREFIX, {"prompt": prompt_text})
+            raise SystemExit(0)
         _emit_marker(INPUT_PREFIX, {"prompt": prompt_text})
         line = sys.stdin.readline()
         if line == "":
