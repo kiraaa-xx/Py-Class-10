@@ -1,0 +1,20 @@
+{
+  "name": "class10-python-platform-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local CodeMirror 6 bundle for Class 10 Python Learning Platform",
+  "scripts": {
+    "build": "esbuild editor_entry.js --bundle --format=iife --global-name=CM6 --outfile=static/vendor/codemirror.bundle.js --minify"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.6.0",
+    "@codemirror/lang-python": "^6.1.6",
+    "@codemirror/language": "^6.10.2",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.28.6"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyClass 10 — Class 10 Python Learning Platform</title>
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"><i class="fa-brands fa-python"></i></div>
+        <div>
+          <div class="brand-title">PyClass 10</div>
+          <div class="brand-sub">Unit 4 · Python</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="dashboard">
+          <i class="fa-solid fa-house fa-fw" aria-hidden="true"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="lessons">
+          <i class="fa-solid fa-book-open fa-fw" aria-hidden="true"></i><span>Lessons</span>
+        </button>
+        <button class="nav-btn" data-view="playground">
+          <i class="fa-solid fa-code fa-fw" aria-hidden="true"></i><span>Playground</span>
+        </button>
+        <button class="nav-btn" data-view="practice">
+          <i class="fa-solid fa-puzzle-piece fa-fw" aria-hidden="true"></i><span>Practice</span>
+        </button>
+        <button class="nav-btn" data-view="quizzes">
+          <i class="fa-solid fa-circle-question fa-fw" aria-hidden="true"></i><span>Quizzes</span>
+        </button>
+        <button class="nav-btn" data-view="programs">
+          <i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i><span>Saved</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-row">
+            <span>Syllabus Progress</span>
+            <strong id="sidebarProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="ai-badge-mini" id="sidebarAiStatus">
+          <span class="dot"></span>
+          <span>Checking AI...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="mobile-title">PyClass 10</span>
+      <button class="btn btn-sm btn-primary" data-jump="playground"><i class="fa-solid fa-play"></i> Playground</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- 1. DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-header">
+          <div>
+            <h1><i class="fa-solid fa-house"></i> Welcome to Class 10 Python</h1>
+            <p class="subtitle">Simple Unit 4 lessons aligned to your Class 10 Python textbook.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="dashContinueLessonBtn"><i class="fa-solid fa-book-open"></i> Continue Lesson</button>
+            <button class="btn btn-primary" id="dashOpenPlaygroundBtn"><i class="fa-solid fa-code"></i> Open Playground</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="dashStatsGrid"></div>
+
+        <div class="dash-two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fa-solid fa-list-check"></i> Learning Stages</h2>
+              <span class="pill" id="dashStageSummary">Stage 1 of 8</span>
+            </div>
+            <div class="stages-list" id="dashStagesList"></div>
+          </div>
+
+          <div class="dash-right-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Activity History</h2>
+                <span class="pill" id="dashTodayCount">0 today</span>
+              </div>
+              <div class="history-groups" id="dashHistoryList"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fa-solid fa-floppy-disk"></i> Recent Programs</h2>
+                <button class="link-btn" data-jump="programs">View all <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="dashRecentPrograms"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LESSONS -->
+      <section class="view" id="view-lessons">
+        <div class="view-header">
+          <div>
+            <h1><i class="fa-solid fa-book-open"></i> Unit 4 Lessons</h1>
+            <p class="subtitle">Read simple explanations, try examples, and practice each topic.</p>
+          </div>
+        </div>
+        <div class="lessons-layout">
+          <aside class="panel lessons-toc" id="lessonsToc"></aside>
+          <article class="panel lesson-detail" id="lessonDetail"></article>
+        </div>
+      </section>
+
+      <!-- 3. CODE PLAYGROUND -->
+      <section class="view" id="view-playground">
+        <div class="playground-topbar">
+          <div class="pg-title-group">
+            <span class="pill pill-accent" id="pgModeBadge">Free Practice</span>
+            <h1 class="pg-heading" id="pgTitle">Python Playground</h1>
+          </div>
+
+          <div class="pg-lesson-bar">
+            <label class="lesson-label" for="pgLessonSelect"><i class="fa-solid fa-book-open"></i> Lesson</label>
+            <select id="pgLessonSelect" aria-label="Select lesson">
+              <option value="track">My Track (Recommended)</option>
+            </select>
+          </div>
+
+          <div class="pg-actions">
+            <button class="btn btn-sm btn-success" id="btnRunCode" title="Run code (F5)"><i class="fa-solid fa-play"></i> Run <kbd>F5</kbd></button>
+            <button class="btn btn-sm btn-danger hidden" id="btnStopCode"><i class="fa-solid fa-stop"></i> Stop</button>
+            <button class="btn btn-sm btn-secondary" id="btnClearOutput" title="Clear output"><i class="fa-solid fa-eraser"></i><span class="hide-sm"> Clear</span></button>
+            <button class="btn btn-sm btn-secondary" id="btnSaveProgram" title="Save program"><i class="fa-solid fa-floppy-disk"></i><span class="hide-sm"> Save</span></button>
+            <button class="btn btn-sm btn-secondary" id="btnAiReviewNow" title="Check code with AI"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="hide-sm"> Check with AI</span></button>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <!-- LEFT: Question -->
+          <aside class="panel pg-left">
+            <div class="panel-header">
+              <h2><i class="fa-solid fa-circle-question"></i> Question</h2>
+              <button class="link-btn" id="btnChooseQuestion" title="Browse all questions"><i class="fa-solid fa-list"></i> Browse</button>
+            </div>
+            <div class="pg-task-body" id="pgTaskBody"></div>
+          </aside>
+
+          <!-- MIDDLE: Editor -->
+          <div class="panel pg-editor-panel">
+            <div class="editor-toolbar">
+              <span class="editor-file-tab"><i class="fa-solid fa-file-code"></i> <span id="pgFileLabel">main.py</span></span>
+              <div class="editor-toolbar-right">
+                <span class="muted-xs" id="pgSavedIndicator">Scratchpad</span>
+                <button class="link-btn" id="btnResetStarter" title="Reset starter code"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              </div>
+            </div>
+            <div class="editor-host" id="editorHost"></div>
+          </div>
+
+          <!-- RIGHT: Output -->
+          <aside class="panel pg-output-panel">
+            <div class="bottom-tabs">
+              <button class="tab-btn active" data-pgtab="console"><i class="fa-solid fa-terminal"></i> Console</button>
+              <button class="tab-btn" data-pgtab="visual">
+                <i class="fa-solid fa-chart-column"></i> Visual <span class="badge-count hidden" id="visualCountBadge">0</span>
+              </button>
+              <button class="tab-btn" data-pgtab="files">
+                <i class="fa-solid fa-folder-open"></i> Files <span class="badge-count" id="filesCountBadge">0</span>
+              </button>
+              <span class="run-status-pill" id="pgRunStatus">Ready</span>
+            </div>
+
+            <!-- Console -->
+            <div class="tab-pane active" id="pgtab-console">
+              <pre class="console-output" id="consoleOutput">Press F5 or click Run to run your code.</pre>
+              <form class="console-input-bar hidden" id="consoleInputForm">
+                <span class="input-prompt-label" id="consoleInputPrompt">Input:</span>
+                <input type="text" id="consoleInputField" placeholder="Type input and press Enter..." autocomplete="off" />
+                <button type="submit" class="btn btn-sm btn-primary">Send</button>
+              </form>
+            </div>
+
+            <!-- Visual -->
+            <div class="tab-pane" id="pgtab-visual">
+              <div class="visual-stage" id="visualStage">
+                <p class="muted">Run a Turtle or chart program to see its output here.</p>
+              </div>
+            </div>
+
+            <!-- Files -->
+            <div class="tab-pane" id="pgtab-files">
+              <div class="files-toolbar">
+                <span class="muted-xs">Sandbox data files</span>
+                <div class="files-toolbar-actions">
+                  <button class="btn btn-xs btn-secondary" id="btnNewSandboxFile"><i class="fa-solid fa-plus"></i> New File</button>
+                  <button class="btn btn-xs btn-secondary" id="btnResetSandbox"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+              </div>
+              <div class="files-split">
+                <div class="sandbox-file-list" id="sandboxFileList"></div>
+                <div class="sandbox-file-preview" id="sandboxFilePreview">
+                  <p class="muted">Select a file to view or edit it.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- DOWNWARD: AI / Groq Response -->
+        <section class="panel pg-ai-panel" id="pgAiPanel" aria-label="AI Tutor">
+          <div class="pg-ai-header">
+            <div class="pg-ai-title">
+              <div class="mascot-box mascot-compact" id="mascotBox" data-state="idle" aria-hidden="true">
+                <svg class="mascot-svg" viewBox="0 0 120 120" width="40" height="40">
+                  <defs>
+                    <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2563eb"/>
+                      <stop offset="100%" stop-color="#0ea5e9"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="bot-aura" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+                  <line x1="60" y1="14" x2="60" y2="26" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                  <circle class="bot-antenna" cx="60" cy="12" r="5" fill="#38bdf8"/>
+                  <rect x="24" y="28" width="72" height="62" rx="18" fill="#161b22" stroke="url(#botGrad)" stroke-width="3"/>
+                  <rect x="33" y="39" width="54" height="32" rx="10" fill="#0d1117"/>
+                  <circle class="bot-eye bot-eye-l" cx="48" cy="54" r="5" fill="#38bdf8"/>
+                  <circle class="bot-eye bot-eye-r" cx="72" cy="54" r="5" fill="#38bdf8"/>
+                  <path class="bot-mouth" d="M48 79 Q60 85 72 79" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="pg-ai-meta">
+                <div class="pg-ai-heading">
+                  <h2 id="aiPanelTitle"><i class="fa-solid fa-robot"></i> AI Tutor / Groq</h2>
+                  <span class="mascot-state-label" id="mascotStateLabel">Ready</span>
+                </div>
+                <div class="ai-subline">
+                  <span class="ai-provider-line" id="aiProviderLine">Checking Groq...</span>
+                  <span class="sep">·</span>
+                  <span class="muted-xs" id="aiTrackContextText">Loading your track...</span>
+                </div>
+              </div>
+            </div>
+            <div class="ai-header-tools">
+              <label class="toggle-inline" title="Check code with AI after every run">
+                <input type="checkbox" id="chkAutoAiReview" checked />
+                <span>Auto-check</span>
+              </label>
+              <button class="link-btn" id="btnClearChat" type="button" title="Start a fresh chat"><i class="fa-solid fa-broom"></i> New chat</button>
+            </div>
+          </div>
+
+          <div class="pg-ai-body">
+            <div class="ai-chat-messages" id="aiChatMessages">
+              <div class="chat-empty">
+                <div class="chat-empty-title">Ask a short question about your lesson or code.</div>
+              </div>
+            </div>
+            <div class="pg-ai-bottom">
+              <div class="quick-prompts" id="quickPrompts">
+                <button type="button" class="quick-chip" data-prompt="What should I practice next?"><i class="fa-solid fa-forward-step"></i> What next?</button>
+                <button type="button" class="quick-chip" data-prompt="Explain my current lesson in 2 short sentences."><i class="fa-solid fa-lightbulb"></i> Explain</button>
+                <button type="button" class="quick-chip" data-prompt="Give me one short hint for my current question."><i class="fa-solid fa-hand-point-right"></i> Hint</button>
+                <button type="button" class="quick-chip" data-action="review"><i class="fa-solid fa-wand-magic-sparkles"></i> Check code</button>
+              </div>
+              <form class="ai-chat-form" id="aiChatForm">
+                <input type="text" id="aiChatInput" placeholder="Ask a short Python question..." autocomplete="off" />
+                <button type="submit" class="btn btn-sm btn-primary" id="btnAiSend"><i class="fa-solid fa-paper-plane"></i> Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 4. PRACTICE BANK -->
+      <section class="view" id="view-practice">
+        <div class="view-header">
+          <div>
+            <h1><i class="fa-solid fa-puzzle-piece"></i> Practice Bank</h1>
+            <p class="subtitle">Choose a question and open it in the Playground.</p>
+          </div>
+          <div class="practice-filters">
+            <select id="filterTopic" aria-label="Filter by topic">
+              <option value="ALL">All Topics</option>
+            </select>
+            <select id="filterDifficulty" aria-label="Filter by difficulty">
+              <option value="ALL">All Levels</option>
+              <option value="Basic">Basic</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Challenging">Challenging</option>
+            </select>
+            <select id="filterStatus" aria-label="Filter by status">
+              <option value="ALL">All Status</option>
+              <option value="TODO">Remaining</option>
+              <option value="DONE">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="questions-grid" id="questionsGrid"></div>
+      </section>
+
+      <!-- 5. QUIZZES -->
+      <section class="view" id="view-quizzes">
+        <div class="view-header">
+          <div>
+            <h1><i class="fa-solid fa-circle-question"></i> Quizzes</h1>
+            <p class="subtitle">Short Unit 4 MCQs with instant answers.</p>
+          </div>
+        </div>
+        <div class="quizzes-layout">
+          <div class="quiz-list" id="quizList"></div>
+          <div class="panel quiz-runner" id="quizRunner"></div>
+        </div>
+      </section>
+
+      <!-- 6. SAVED PROGRAMS -->
+      <section class="view" id="view-programs">
+        <div class="view-header">
+          <div>
+            <h1><i class="fa-solid fa-floppy-disk"></i> Saved Programs</h1>
+            <p class="subtitle">Open, edit, or delete your saved Python programs.</p>
+          </div>
+          <div class="practice-filters">
+            <select id="filterSavedTopic" aria-label="Filter saved programs by topic">
+              <option value="ALL">All Topics</option>
+            </select>
+            <button class="btn btn-primary" id="btnNewProgram"><i class="fa-solid fa-plus"></i> New Program</button>
+          </div>
+        </div>
+        <div class="programs-grid" id="savedProgramsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Save Program Modal -->
+  <div class="modal-backdrop hidden" id="saveModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-floppy-disk"></i> Save Program</h3>
+        <button class="icon-btn" id="closeSaveModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="saveProgramForm" class="modal-body">
+        <label>
+          <span>Program Name</span>
+          <input type="text" id="saveProgName" required placeholder="e.g., Student Info" />
+        </label>
+        <label>
+          <span>Topic</span>
+          <select id="saveProgTopic">
+            <option>Basics &amp; Decisions</option>
+            <option>Functions &amp; Scope</option>
+            <option>Libraries &amp; Turtle</option>
+            <option>Error Handling</option>
+            <option>File Handling</option>
+            <option>CSV</option>
+            <option>Pandas</option>
+            <option>Data Visualization</option>
+            <option>Important Series</option>
+            <option>Combined Challenges</option>
+            <option>General</option>
+          </select>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelSaveModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sandbox File Modal -->
+  <div class="modal-backdrop hidden" id="fileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="fileModalTitle">Create Data File</h3>
+        <button class="icon-btn" id="closeFileModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="sandboxFileForm" class="modal-body">
+        <label>
+          <span>Filename</span>
+          <input type="text" id="sandboxFileName" required placeholder="e.g., students.csv or notes.txt" />
+        </label>
+        <label>
+          <span>Contents</span>
+          <textarea id="sandboxFileContent" rows="8" placeholder="Name,Marks&#10;Aarav,85&#10;Sita,92"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelFileModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save File</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global AI Tutor Drawer -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="Ask AI Tutor"><i class="fa-solid fa-robot"></i> Ask AI</button>
+  <div class="ai-drawer hidden" id="aiDrawer" role="dialog" aria-label="AI Tutor Chat">
+    <div class="ai-drawer-header">
+      <div>
+        <strong><i class="fa-solid fa-robot"></i> AI Tutor</strong>
+        <span class="muted-xs" id="aiDrawerTrackText">Loading your track...</span>
+      </div>
+      <button class="icon-btn" id="closeAiDrawer" type="button" aria-label="Close AI chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ai-drawer-messages" id="aiDrawerMessages"></div>
+    <div class="quick-prompts">
+      <button type="button" class="quick-chip" data-prompt="What should I practice next?"><i class="fa-solid fa-forward-step"></i> What next?</button>
+      <button type="button" class="quick-chip" data-prompt="Explain my current lesson in 2 short sentences."><i class="fa-solid fa-lightbulb"></i> Explain</button>
+      <button type="button" class="quick-chip" data-prompt="Give me one short hint for my current question."><i class="fa-solid fa-hand-point-right"></i> Hint</button>
+    </div>
+    <form class="ai-chat-form" id="aiDrawerForm">
+      <input type="text" id="aiDrawerInput" placeholder="Ask a short Python question..." autocomplete="off" />
+      <button type="submit" class="btn btn-sm btn-primary"><i class="fa-solid fa-paper-plane"></i> Send</button>
+    </form>
+  </div>
+
+  <script src="/vendor/codemirror.bundle.js"></script>
+  <script src="/js/assistant.js"></script>
+  <script src="/js/playground.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

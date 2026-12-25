@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "BP01",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.1 Practical i (p. 227)",
+    "title": "Two-Number Calculator",
+    "prompt": "Write a Python program to take two numbers as input from the user and print their sum, difference, product, and quotient.",
+    "concepts": [
+      "input()",
+      "float()",
+      "print()",
+      "+, -, *, /"
+    ],
+    "starterCode": "a = float(input(\"Enter first number: \"))\nb = float(input(\"Enter second number: \"))\n# Print sum, difference, product, and quotient\n",
+    "expectedOutcome": "Displays sum, difference, product, and quotient for the two entered numbers."
+  },
+  {
+    "id": "BP02",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.1 Practical iv (p. 227)",
+    "title": "Swap Two Numbers Without a Third Variable",
+    "prompt": "Write a Python program that accepts two numbers from the user and swaps their values without using a third variable, then prints both values.",
+    "concepts": [
+      "input()",
+      "variables",
+      "arithmetic or tuple swap"
+    ],
+    "starterCode": "x = int(input(\"Enter x: \"))\ny = int(input(\"Enter y: \"))\n# Swap x and y without using a third variable\n",
+    "expectedOutcome": "Values of x and y are exchanged and printed."
+  },
+  {
+    "id": "BP03",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.1 Exercise 3e-f (p. 153)",
+    "title": "Positive, Negative, Zero & Nested Even/Odd",
+    "prompt": "Take an integer input from the user. Print 'Positive' if > 0, 'Negative' if < 0, or 'Zero' if == 0. If the number is positive, use a nested if to also check and print whether it is Even or Odd.",
+    "concepts": [
+      "if-elif-else",
+      "nested if",
+      "%"
+    ],
+    "starterCode": "num = int(input(\"Enter an integer: \"))\n",
+    "expectedOutcome": "Prints sign and, for positive numbers, prints Even or Odd."
+  },
+  {
+    "id": "BP04",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 1 (p. 213)",
+    "title": "Compare Two Numbers",
+    "prompt": "Write a Python program that asks for any two numbers and displays the greater one, or prints 'Both numbers are equal.' if they are equal.",
+    "concepts": [
+      "float()",
+      "if-elif-else",
+      ">"
+    ],
+    "starterCode": "num1 = float(input(\"Enter first number: \"))\nnum2 = float(input(\"Enter second number: \"))\n",
+    "expectedOutcome": "Prints which number is greater, or states they are equal."
+  },
+  {
+    "id": "BP05",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.1 Practical v (p. 227)",
+    "title": "Count Vowels in a Sentence",
+    "prompt": "Create a program that takes a sentence as input and counts the total number of vowels (a, e, i, o, u in uppercase or lowercase) in it using a loop.",
+    "concepts": [
+      "input()",
+      "for loop",
+      "if",
+      "in"
+    ],
+    "starterCode": "sentence = input(\"Enter a sentence: \")\nvowels = \"aeiouAEIOU\"\ncount = 0\n",
+    "expectedOutcome": "Prints the total count of vowels in the sentence."
+  },
+  {
+    "id": "BP06",
+    "topic": "Basics & Decisions",
+    "chapterId": "ch1",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.1 Practical xvii (p. 228)",
+    "title": "Maximum Number in a List",
+    "prompt": "Write a function that takes a list of numbers (e.g., [14, 52, 7, 89, 31]) and returns the maximum number from the list using a loop and comparison.",
+    "concepts": [
+      "list",
+      "def",
+      "for loop",
+      "comparison",
+      "return"
+    ],
+    "starterCode": "def find_max(numbers):\n    # Return the largest number using a loop\n    pass\n\nsample = [14, 52, 7, 89, 31]\nprint(\"Maximum:\", find_max(sample))\n",
+    "expectedOutcome": "Maximum: 89"
+  },
+  {
+    "id": "FN01",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.2 Practical xiv-xv (p. 228)",
+    "title": "Area of Circle Using Function",
+    "prompt": "Create a function area_of_circle(radius) that takes radius as a parameter and returns the area using 3.14159 * radius ** 2 (or math.pi). Ask the user for the radius and display the result.",
+    "concepts": [
+      "def",
+      "parameter",
+      "return",
+      "float()"
+    ],
+    "starterCode": "import math\n\ndef area_of_circle(radius):\n    return math.pi * radius * radius\n\nr = float(input(\"Enter radius: \"))\nprint(\"Area:\", area_of_circle(r))\n",
+    "expectedOutcome": "Prints the calculated area of the circle."
+  },
+  {
+    "id": "FN02",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 2 (p. 214)",
+    "title": "Room Floor Area & Volume Functions",
+    "prompt": "Ask for the length, breadth, and height of a room. Write one function calculate_area(length, breadth) and a second function calculate_volume(length, breadth, height), then print both.",
+    "concepts": [
+      "def",
+      "parameters",
+      "return"
+    ],
+    "starterCode": "# Define calculate_area and calculate_volume\n",
+    "expectedOutcome": "Prints floor area in square meters and room volume in cubic meters."
+  },
+  {
+    "id": "FN03",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 4 (p. 215)",
+    "title": "Non-Void Product & Void Average Subprogram",
+    "prompt": "Ask the user for three numbers. Write a non-void function find_product(a, b, c) that returns their product, and a void subprogram show_average(x, y, z) that prints their average.",
+    "concepts": [
+      "non-void function",
+      "void function",
+      "return"
+    ],
+    "starterCode": "# Write find_product() returning product and show_average() printing average\n",
+    "expectedOutcome": "Displays both the returned product and the printed average."
+  },
+  {
+    "id": "FN04",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.2 Practical xvi (p. 228)",
+    "title": "Prime Number Checker Function",
+    "prompt": "Write a function is_prime(n) that checks if a positive integer is prime or not and returns True or False. Test it with user input.",
+    "concepts": [
+      "def",
+      "for loop",
+      "%",
+      "if",
+      "return bool"
+    ],
+    "starterCode": "def is_prime(n):\n    if n <= 1:\n        return False\n    # Check divisors from 2 to n - 1\n",
+    "expectedOutcome": "Correctly identifies prime numbers (e.g., 7 -> True, 9 -> False)."
+  },
+  {
+    "id": "FN05",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 6 & 10 (pp. 216, 218)",
+    "title": "Cuboid TSA & CSA Functions",
+    "prompt": "Write two functions: total_surface_area(l, b, h) returning 2*(l*b + b*h + h*l), and show_csa(l, b, h) displaying 2*h*(l + b). Take l, b, h from the user.",
+    "concepts": [
+      "def",
+      "return",
+      "arithmetic"
+    ],
+    "starterCode": "# Define total_surface_area and show_csa\n",
+    "expectedOutcome": "Displays both TSA and CSA of the cuboid."
+  },
+  {
+    "id": "FN06",
+    "topic": "Functions & Scope",
+    "chapterId": "ch2",
+    "difficulty": "Challenging",
+    "source": "Textbook \u00a74.2 (pp. 160\u2013163)",
+    "title": "Default & Keyword Arguments + Multiple Return Values",
+    "prompt": "Write a function bill_summary(price, qty=1, tax_rate=0.13) that returns TWO values: (subtotal, final_total). Call it once using positional/default arguments and once using keyword arguments in any order, unpacking both results.",
+    "concepts": [
+      "default arguments",
+      "keyword arguments",
+      "multiple return values"
+    ],
+    "starterCode": "def bill_summary(price, qty=1, tax_rate=0.13):\n    subtotal = price * qty\n    final_total = subtotal + subtotal * tax_rate\n    return subtotal, final_total\n\n# Call once with default arguments and once with keyword arguments\n",
+    "expectedOutcome": "Unpacks and displays subtotal and final total for both calls."
+  },
+  {
+    "id": "LB01",
+    "topic": "Libraries & Turtle",
+    "chapterId": "ch3",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.3.2 & Code Practice 8\u20139 (pp. 169, 217)",
+    "title": "Sphere Surface Area Using math.pi",
+    "prompt": "Import the math module and write a subprogram show_surface_area(radius) to calculate and display the total surface area of a sphere (4 * math.pi * r * r).",
+    "concepts": [
+      "import math",
+      "math.pi",
+      "def"
+    ],
+    "starterCode": "import math\n\ndef show_surface_area(radius):\n    # Compute and print 4 * pi * r^2\n    pass\n\nr = float(input(\"Enter radius: \"))\nshow_surface_area(r)\n",
+    "expectedOutcome": "Prints the total surface area using math.pi."
+  },
+  {
+    "id": "LB02",
+    "topic": "Libraries & Turtle",
+    "chapterId": "ch3",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.3.2 (pp. 169\u2013170)",
+    "title": "Random Lucky Draw & Dice Roll",
+    "prompt": "Import random. Simulate rolling a 6-sided die using random.randint(1, 6), and pick a random winner from a list of 5 student names using random.choice().",
+    "concepts": [
+      "import random",
+      "randint()",
+      "choice()",
+      "list"
+    ],
+    "starterCode": "import random\n\nstudents = [\"Aarav\", \"Sita\", \"Rohan\", \"Aurora\", \"Sanskar\"]\n# Roll dice and pick a random winner\n",
+    "expectedOutcome": "Displays a dice roll (1\u20136) and one randomly chosen student."
+  },
+  {
+    "id": "LB03",
+    "topic": "Libraries & Turtle",
+    "chapterId": "ch3",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.4 (pp. 172\u2013177)",
+    "title": "Draw a Colored Triangle with Turtle",
+    "prompt": "Use the turtle module and a for loop to draw an equilateral triangle with side length 100 in red ink (turn left 120 degrees after each side).",
+    "concepts": [
+      "import turtle",
+      "Turtle()",
+      "color()",
+      "forward()",
+      "left()"
+    ],
+    "starterCode": "import turtle\n\nt = turtle.Turtle()\nt.color(\"red\")\n# Loop 3 times to draw a triangle\nturtle.done()\n",
+    "expectedOutcome": "Renders a red equilateral triangle in the visual output panel."
+  },
+  {
+    "id": "LB04",
+    "topic": "Libraries & Turtle",
+    "chapterId": "ch3",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.4 (pp. 177\u2013179)",
+    "title": "Dashed Line Using penup() and pendown()",
+    "prompt": "Using turtle.penup() and turtle.pendown() inside a for loop, draw 5 red dashes of length 25 separated by gaps of length 15.",
+    "concepts": [
+      "turtle",
+      "penup()",
+      "pendown()",
+      "for loop"
+    ],
+    "starterCode": "import turtle\n\nt = turtle.Turtle()\nt.color(\"#f78166\")\nt.penup()\nt.goto(-120, 0)\nt.pendown()\n# Draw 5 dashes with gaps\nturtle.done()\n",
+    "expectedOutcome": "Renders 5 dashed segments in the Turtle canvas."
+  },
+  {
+    "id": "FH01",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Basic",
+    "source": "GPT FH01 + Textbook Sample 4 (p. 188)",
+    "title": "Write Personal Info to a File",
+    "prompt": "Create a text file named student_info.txt using mode 'w', write your full name, class, and school name on separate lines, close it, and print a confirmation message.",
+    "concepts": [
+      "open()",
+      "mode 'w'",
+      "write()",
+      "close()"
+    ],
+    "starterCode": "file = open(\"student_info.txt\", \"w\")\n# Write name, class, and school\nfile.close()\n",
+    "expectedOutcome": "Creates student_info.txt with 3 lines and prints confirmation."
+  },
+  {
+    "id": "FH02",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Basic",
+    "source": "Textbook Practical vi\u2013viii (p. 228)",
+    "title": "Write, Append & Read data.txt",
+    "prompt": "Create a new file called data.txt and write 'Hello, this is a test file.\\n' into it. Then open it in append mode 'a' to add 'This is an appended line.\\n'. Finally open in 'r' mode and print its full content.",
+    "concepts": [
+      "w",
+      "a",
+      "r",
+      "write()",
+      "read()"
+    ],
+    "starterCode": "# Step 1: write, Step 2: append, Step 3: read and print\n",
+    "expectedOutcome": "Prints both lines from data.txt."
+  },
+  {
+    "id": "FH03",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Basic",
+    "source": "Gemini FH02 + Textbook \u00a74.6.2 (p. 193)",
+    "title": "Read First 10 Characters & First Line",
+    "prompt": "Create a file notes.txt with 3 lines of text. Reopen it in 'r' mode to print only the first 10 characters using read(10), close it, then reopen it and print the first line using readline().",
+    "concepts": [
+      "read(10)",
+      "readline()",
+      "close()"
+    ],
+    "starterCode": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Python File Handling\\nSecond line here\\nThird line here\\n\")\n\n# Now read first 10 chars, then first line\n",
+    "expectedOutcome": "Displays the first 10 characters and then the first line."
+  },
+  {
+    "id": "FH04",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Intermediate",
+    "source": "GPT FH04 & FH10",
+    "title": "Count Lines with readlines()",
+    "prompt": "Create a file lines_demo.txt with 4 lines. Open it with 'with open(...)' and use readlines() and a loop to print each line numbered (Line 1: ...) and display the total line count.",
+    "concepts": [
+      "with open()",
+      "readlines()",
+      "for loop",
+      "counter"
+    ],
+    "starterCode": "with open(\"lines_demo.txt\", \"w\") as f:\n    f.write(\"Alpha\\nBeta\\nGamma\\nDelta\\n\")\n\n# Read lines and count them\n",
+    "expectedOutcome": "Prints all 4 lines and 'Total lines: 4'."
+  },
+  {
+    "id": "FH05",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 15\u201317 (pp. 220\u2013221)",
+    "title": "Manage student.txt (Write, Read, Append)",
+    "prompt": "Ask the user for 3 student names and classes and store them in student.txt ('Name,Class\\n'). Then append 1 more student record in 'a' mode and display all lines using 'for line in file:'.",
+    "concepts": [
+      "open()",
+      "w",
+      "a",
+      "r",
+      "for line in file",
+      "strip()"
+    ],
+    "starterCode": "file = open(\"student.txt\", \"w\")\nfor i in range(3):\n    name = input(\"Enter name of student: \")\n    clas = input(\"Enter class of student: \")\n    file.write(name + \",\" + clas + \"\\n\")\nfile.close()\n\n# Append one more student and then display all records\n",
+    "expectedOutcome": "student.txt contains 4 students and all 4 are printed."
+  },
+  {
+    "id": "FH06",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Intermediate",
+    "source": "GPT FH06 + Gemini FH05",
+    "title": "Safe New File Creation with 'x' Mode",
+    "prompt": "Ask the user for a filename and try creating it with mode 'x'. Handle FileExistsError if the file already exists so the program prints a friendly warning instead of crashing.",
+    "concepts": [
+      "mode 'x'",
+      "try",
+      "except FileExistsError"
+    ],
+    "starterCode": "filename = input(\"Enter new filename: \")\n",
+    "expectedOutcome": "Creates file if new, or prints friendly message if it already exists."
+  },
+  {
+    "id": "FH07",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Intermediate",
+    "source": "GPT FH12 (Audited)",
+    "title": "Search for a Word in a Text File",
+    "prompt": "Write a program that reads notes.txt (create it first with 4\u20135 sample sentences) and displays only the lines containing a word entered by the user.",
+    "concepts": [
+      "readlines()",
+      "input()",
+      "for loop",
+      "if word in line"
+    ],
+    "starterCode": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Python is easy to learn.\\nFiles store data safely.\\nPython handles CSV files.\\nPractice makes progress.\\n\")\n\nword = input(\"Enter word to search: \")\n",
+    "expectedOutcome": "Prints only matching lines (or a message if none match)."
+  },
+  {
+    "id": "FH08",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Challenging",
+    "source": "Gemini FH06 (Audited)",
+    "title": "Marks Analyzer from marks.txt Using readline()",
+    "prompt": "Create marks.txt with marks 78, 92, 45, 88 (one per line). Write a function analyze_marks(filename) using readline() in a while loop to return total, average, highest, and lowest marks.",
+    "concepts": [
+      "def",
+      "readline()",
+      "while loop",
+      "int()",
+      "multiple return"
+    ],
+    "starterCode": "with open(\"marks.txt\", \"w\") as f:\n    f.write(\"78\\n92\\n45\\n88\\n\")\n\ndef analyze_marks(filename):\n    # Read with readline() in a while loop\n    pass\n",
+    "expectedOutcome": "Total: 303, Average: 75.75, Highest: 92, Lowest: 45"
+  },
+  {
+    "id": "FH09",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Challenging",
+    "source": "Gemini FH08 (Audited)",
+    "title": "Split Pass & Fail Students Using writelines()",
+    "prompt": "Read raw_scores.txt (format 'Name,Marks' per line). Separate records with marks >= 40 into passed.txt and marks < 40 into failed.txt using writelines().",
+    "concepts": [
+      "with open()",
+      "readlines()",
+      "writelines()",
+      "split()",
+      "if-else"
+    ],
+    "starterCode": "with open(\"raw_scores.txt\", \"w\") as f:\n    f.write(\"Aarav,85\\nSita,32\\nRohan,67\\nKiran,28\\nAurora,91\\n\")\n\n# Separate into passed.txt and failed.txt using writelines()\n",
+    "expectedOutcome": "passed.txt gets Aarav, Rohan, Aurora; failed.txt gets Sita, Kiran."
+  },
+  {
+    "id": "FH10",
+    "topic": "File Handling",
+    "chapterId": "ch5",
+    "difficulty": "Challenging",
+    "source": "Gemini FH09 (Audited)",
+    "title": "Shop Inventory Stock Report",
+    "prompt": "Read inventory.txt ('ItemName,Quantity,UnitPrice'). Compute Quantity * UnitPrice for each item, mark items with Quantity < 5 as 'LOW STOCK', and write a formatted summary + grand total into stock_report.txt.",
+    "concepts": [
+      "def",
+      "with open()",
+      "readlines()",
+      "split()",
+      "int()",
+      "write()"
+    ],
+    "starterCode": "with open(\"inventory.txt\", \"w\") as f:\n    f.write(\"Notebook,12,80\\nPen,3,25\\nMarker,2,60\\nBag,8,950\\n\")\n\n# Process inventory and write stock_report.txt\n",
+    "expectedOutcome": "Creates stock_report.txt showing item totals, LOW STOCK flags, and grand total."
+  },
+  {
+    "id": "EH01",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Basic",
+    "source": "GPT EH01\u2013EH02 + Gemini EE01",
+    "title": "Handle ZeroDivisionError & ValueError",
+    "prompt": "Take two integers from the user and divide the first by the second. Use separate except blocks for ZeroDivisionError and ValueError so the program never crashes.",
+    "concepts": [
+      "try",
+      "except ZeroDivisionError",
+      "except ValueError"
+    ],
+    "starterCode": "try:\n    a = int(input(\"Enter numerator: \"))\n    b = int(input(\"Enter denominator: \"))\n    print(\"Result:\", a / b)\n# Add except blocks\n",
+    "expectedOutcome": "Prints result or clear friendly error message for bad input or zero."
+  },
+  {
+    "id": "EH02",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Basic",
+    "source": "Textbook \u00a74.5 Fig. 4.37 (p. 184) & GPT EH04\u201305",
+    "title": "Complete try-except-else-finally Flow",
+    "prompt": "Convert an input string to integer and compute 100 / num inside try. Handle ValueError and ZeroDivisionError, print the answer inside else, and print 'Execution complete.' inside finally.",
+    "concepts": [
+      "try",
+      "except",
+      "else",
+      "finally"
+    ],
+    "starterCode": "try:\n    num = int(input(\"Enter a number: \"))\n    ans = 100 / num\n# Add except, else, and finally\n",
+    "expectedOutcome": "Answer prints only on success (else); 'Execution complete.' always prints (finally)."
+  },
+  {
+    "id": "EH03",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.5 Practical xviii (p. 228) & GPT EH06",
+    "title": "Safe File Reader with FileNotFoundError",
+    "prompt": "Ask the user for a filename and try to open and read it. Handle FileNotFoundError so missing files display 'Error: File does not exist.' instead of a traceback.",
+    "concepts": [
+      "open()",
+      "try",
+      "except FileNotFoundError"
+    ],
+    "starterCode": "fname = input(\"Enter filename to read (try Test.txt or missing.txt): \")\n",
+    "expectedOutcome": "Prints file content if found, or friendly error message if missing."
+  },
+  {
+    "id": "EH04",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Intermediate",
+    "source": "Gemini EH04 (Audited)",
+    "title": "List Subject Lookup with IndexError",
+    "prompt": "Given subjects = ['English', 'Nepali', 'Maths', 'Science', 'Computer', 'Social'], ask the user for an index (0 to 5) and display the subject. Handle both ValueError and IndexError.",
+    "concepts": [
+      "list",
+      "indexing",
+      "ValueError",
+      "IndexError"
+    ],
+    "starterCode": "subjects = [\"English\", \"Nepali\", \"Maths\", \"Science\", \"Computer\", \"Social\"]\n",
+    "expectedOutcome": "Prints subject for 0\u20135, or specific messages for bad text / out-of-range index."
+  },
+  {
+    "id": "EH05",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Intermediate",
+    "source": "GPT EH11 + Gemini EE08",
+    "title": "Retry Loop Until Valid Positive Float",
+    "prompt": "Write a function get_positive_float(prompt) using a while loop and try-except ValueError that keeps asking until the user enters a valid number > 0.",
+    "concepts": [
+      "def",
+      "while",
+      "try",
+      "except ValueError",
+      "float()"
+    ],
+    "starterCode": "def get_positive_float(prompt):\n    while True:\n        try:\n            val = float(input(prompt))\n            if val > 0:\n                return val\n            print(\"Please enter a number greater than 0.\")\n        except ValueError:\n            print(\"Invalid number! Try again.\")\n\nprice = get_positive_float(\"Enter item price: \")\nprint(\"Accepted price:\", price)\n",
+    "expectedOutcome": "Re-prompts on invalid text or <= 0, returns valid positive float."
+  },
+  {
+    "id": "EH06",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Challenging",
+    "source": "Gemini EH07 (Audited)",
+    "title": "Sum Valid Numbers & Skip Corrupted Lines",
+    "prompt": "Create numbers.txt containing '10', 'twenty', '25', 'N/A', '15'. Write sum_valid_numbers(filename) that reads all lines, sums valid integers, counts skipped bad lines using try-except ValueError, and handles FileNotFoundError.",
+    "concepts": [
+      "def",
+      "try",
+      "except ValueError",
+      "FileNotFoundError",
+      "readlines()"
+    ],
+    "starterCode": "with open(\"numbers.txt\", \"w\") as f:\n    f.write(\"10\\ntwenty\\n25\\nN/A\\n15\\n\")\n\ndef sum_valid_numbers(filename):\n    # Return (total_sum, valid_count, skipped_count)\n    pass\n",
+    "expectedOutcome": "Total sum: 50, Valid: 3, Skipped: 2"
+  },
+  {
+    "id": "EH07",
+    "topic": "Error Handling",
+    "chapterId": "ch4",
+    "difficulty": "Challenging",
+    "source": "GPT EH07 + Gemini EH08",
+    "title": "Crash-Proof Menu Calculator",
+    "prompt": "Build a while-loop calculator menu (1. Add, 2. Subtract, 3. Multiply, 4. Divide, 5. Exit) using functions and try-except-else-finally so invalid menu options, text inputs, and division by zero never crash the program.",
+    "concepts": [
+      "def",
+      "while",
+      "if-elif-else",
+      "try-except-else-finally"
+    ],
+    "starterCode": "# Build crash-proof menu calculator\n",
+    "expectedOutcome": "Handles every invalid entry gracefully and exits cleanly on choice 5."
+  },
+  {
+    "id": "CSV01",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Basic",
+    "source": "Textbook Practical ix\u2013x (p. 228) & GPT CSV02",
+    "title": "Create & Read students.csv with csv.reader()",
+    "prompt": "Write a program that creates students.csv with columns Name,Marks and 3 student rows, then reads and prints every row using import csv and csv.reader().",
+    "concepts": [
+      "import csv",
+      "csv.reader()",
+      "open()",
+      "for loop"
+    ],
+    "starterCode": "import csv\n\n# Step 1: Write students.csv\n# Step 2: Read with csv.reader()\n",
+    "expectedOutcome": "Prints header and 3 student rows as lists."
+  },
+  {
+    "id": "CSV02",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Intermediate",
+    "source": "GPT CSV05\u201306 & CSV09",
+    "title": "Count Records, Total & Average Marks from CSV",
+    "prompt": "Read data.csv (Name,Marks) using csv.reader(). Skip the heading row using a row counter, count the student records, and compute the total and average marks.",
+    "concepts": [
+      "csv.reader()",
+      "int()",
+      "counter",
+      "total"
+    ],
+    "starterCode": "import csv\n\nwith open(\"data.csv\", \"r\") as f:\n    reader = csv.reader(f)\n    row_num = 0\n    total = 0\n    count = 0\n    for row in reader:\n        if row_num == 0:\n            row_num += 1\n            continue\n        # Add marks and update count\n",
+    "expectedOutcome": "Accurately prints record count, total marks, and average marks."
+  },
+  {
+    "id": "CSV03",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Intermediate",
+    "source": "GPT CSV08",
+    "title": "Find Highest Mark in a CSV File",
+    "prompt": "Read data.csv using csv.reader(), skip the header row, and find which student achieved the highest mark using a loop and comparison.",
+    "concepts": [
+      "csv.reader()",
+      "int()",
+      "comparison"
+    ],
+    "starterCode": "import csv\n\n# Find student with highest mark in data.csv\n",
+    "expectedOutcome": "Prints Riya with highest mark 91 (for default data.csv)."
+  },
+  {
+    "id": "CSV04",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Intermediate",
+    "source": "GPT CSV07 & CSV11",
+    "title": "Item Revenue Calculator from CSV",
+    "prompt": "Create items.csv (Item,Price,Quantity). Read it with csv.reader(), calculate total cost (Price * Quantity) for each item, and print the grand total.",
+    "concepts": [
+      "csv.reader()",
+      "float()",
+      "int()",
+      "arithmetic"
+    ],
+    "starterCode": "import csv\n\nwith open(\"items.csv\", \"w\") as f:\n    f.write(\"Item,Price,Quantity\\nPen,20,10\\nNotebook,85,4\\nBag,1200,2\\n\")\n\n# Read items.csv and print each item cost and grand total\n",
+    "expectedOutcome": "Prints each item cost and grand total (2940.0)."
+  },
+  {
+    "id": "CSV05",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Challenging",
+    "source": "Gemini CSV05 (Audited)",
+    "title": "Case-Insensitive City Search in contacts.csv",
+    "prompt": "Create contacts.csv (Name,Phone,City). Write a function search_by_city(filename, target_city) using csv.reader() that prints all matching contacts ignoring case (.lower()), or a not-found message.",
+    "concepts": [
+      "def",
+      "csv.reader()",
+      ".lower()",
+      "if-else"
+    ],
+    "starterCode": "import csv\n\nwith open(\"contacts.csv\", \"w\") as f:\n    f.write(\"Name,Phone,City\\nAarav,9801,Kathmandu\\nSita,9802,Pokhara\\nRohan,9803,kathmandu\\n\")\n\ndef search_by_city(filename, target_city):\n    # Search using csv.reader()\n    pass\n\ncity = input(\"Enter city to search: \")\nsearch_by_city(\"contacts.csv\", city)\n",
+    "expectedOutcome": "Finds Aarav and Rohan when searching 'Kathmandu' or 'kathmandu'."
+  },
+  {
+    "id": "CSV06",
+    "topic": "CSV",
+    "chapterId": "ch6",
+    "difficulty": "Challenging",
+    "source": "Gemini CSV08 (Adapted strictly to open/write)",
+    "title": "Compute Result Table & Write exam_final.csv",
+    "prompt": "Read result.csv using csv.reader(). For each student, calculate Total and Percentage of English, Nepali, Maths, Computer, assign 'Pass' if all 4 subjects >= 35 else 'Fail', and write the complete table into exam_final.csv.",
+    "concepts": [
+      "csv.reader()",
+      "open('w')",
+      "write()",
+      "int()",
+      "if-else"
+    ],
+    "starterCode": "import csv\n\n# Read result.csv, compute Total, Percentage, Status, and write exam_final.csv\n",
+    "expectedOutcome": "Creates exam_final.csv with Total, Percentage, and Pass/Fail columns."
+  },
+  {
+    "id": "PD01",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Basic",
+    "source": "GPT PD01 + Textbook \u00a74.3.2 (p. 171)",
+    "title": "Create DataFrame from Dictionary",
+    "prompt": "Create a Pandas DataFrame from a Python dictionary with columns 'Name', 'Age', and 'City' for 3 students, then print the DataFrame, its .shape, and its .columns.",
+    "concepts": [
+      "import pandas as pd",
+      "pd.DataFrame()",
+      ".shape",
+      ".columns"
+    ],
+    "starterCode": "import pandas as pd\n\ndata = {\n    \"Name\": [\"Sanskar\", \"Sambriddhi\", \"Aurora\"],\n    \"Age\": [15, 15, 16],\n    \"City\": [\"Kathmandu\", \"Bhaktapur\", \"Lalitpur\"]\n}\n# Create DataFrame and print df, df.shape, df.columns\n",
+    "expectedOutcome": "Prints 3x3 DataFrame, shape (3, 3), and column names."
+  },
+  {
+    "id": "PD02",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Basic",
+    "source": "GPT PD02 + Textbook \u00a74.6.3 (p. 200)",
+    "title": "DataFrame from List of Lists & Export without Index",
+    "prompt": "Create a DataFrame from a list of lists with headers ['Name', 'M1 Score', 'M2 Score'] for 3 students, and save it to stu_scores.csv using to_csv('stu_scores.csv', index=False).",
+    "concepts": [
+      "pd.DataFrame(data, columns=...)",
+      "to_csv()",
+      "index=False"
+    ],
+    "starterCode": "import pandas as pd\n\nheader = [\"Name\", \"M1 Score\", \"M2 Score\"]\nrows = [[\"Sanskar\", 62, 80], [\"Sambriddhi\", 45, 56], [\"Aurora\", 85, 98]]\n",
+    "expectedOutcome": "Saves stu_scores.csv without row numbers."
+  },
+  {
+    "id": "PD03",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.6 Exercise Long ii (p. 204)",
+    "title": "First 5 Rows, Average Age & Grade 'A' Filter",
+    "prompt": "Read sample_data.csv (Name, Age, Grade) into a DataFrame. Print the first 5 rows (df.head(5)), calculate the average age using a loop over df['Age'], and create/print a new DataFrame of students with Grade == 'A'.",
+    "concepts": [
+      "pd.read_csv()",
+      "head(5)",
+      "column access",
+      "loop",
+      "filtering"
+    ],
+    "starterCode": "import pandas as pd\n\ndf = pd.read_csv(\"sample_data.csv\")\nprint(\"First 5 rows:\")\nprint(df.head(5))\n# Calculate average age and filter Grade == 'A'\n",
+    "expectedOutcome": "Prints top 5 rows, average age, and Grade A students."
+  },
+  {
+    "id": "PD04",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 20 & 22 (pp. 223\u2013224)",
+    "title": "Filter Employees by Salary",
+    "prompt": "Read employee.csv (Name, Address, Gender, Salary). Display employees earning > 75000, and also display female employees (Gender == 'F') earning >= 60000.",
+    "concepts": [
+      "pd.read_csv()",
+      "boolean filtering",
+      "&"
+    ],
+    "starterCode": "import pandas as pd\n\ndf = pd.read_csv(\"employee.csv\")\n",
+    "expectedOutcome": "Prints filtered employee DataFrames."
+  },
+  {
+    "id": "PD05",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Challenging",
+    "source": "Textbook Code Practice 21 & 23 (pp. 223\u2013224)",
+    "title": "Multi-Condition Filtering & Export Merit List",
+    "prompt": "Read record.csv (Roll No, Name, Gender, English, Nepali, Maths, Computer). Filter students whose Gender == 'F' and Computer > 90, print the result, and save it to female_toppers.csv with index=False.",
+    "concepts": [
+      "pd.read_csv()",
+      "& filtering",
+      "to_csv(index=False)"
+    ],
+    "starterCode": "import pandas as pd\n\ndf = pd.read_csv(\"record.csv\")\n",
+    "expectedOutcome": "Prints Aurora and Priya, and saves female_toppers.csv."
+  },
+  {
+    "id": "PD06",
+    "topic": "Pandas",
+    "chapterId": "ch6",
+    "difficulty": "Challenging",
+    "source": "Gemini PD06 (Audited)",
+    "title": "Product Billing Table with Discount",
+    "prompt": "Read or create products.csv (Product, Price, Quantity). Using a loop over the columns, compute TotalValue = Price * Quantity and DiscountedPrice (10% off if TotalValue >= 50000 else unchanged). Build a new DataFrame and save to products_bill.csv with index=False.",
+    "concepts": [
+      "pd.read_csv()",
+      "for loop",
+      "pd.DataFrame()",
+      "to_csv()"
+    ],
+    "starterCode": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"Product\": [\"Laptop\", \"Smartphone\", \"Tablet\"],\n    \"Price\": [75000, 15000, 20000],\n    \"Quantity\": [3, 10, 5]\n})\ndf.to_csv(\"products.csv\", index=False)\n\n# Read products.csv, compute TotalValue & DiscountedPrice, save products_bill.csv\n",
+    "expectedOutcome": "Creates products_bill.csv with TotalValue and DiscountedPrice columns."
+  },
+  {
+    "id": "VZ01",
+    "topic": "Data Visualization",
+    "chapterId": "ch7",
+    "difficulty": "Basic",
+    "source": "Textbook Solved 7 & Practical xiii (pp. 212, 228)",
+    "title": "Pie Chart of Product Sales",
+    "prompt": "Create a DataFrame or CSV of 4 products and their sales values, then plot a Matplotlib pie chart showing percentage shares with labels and title.",
+    "concepts": [
+      "import matplotlib.pyplot as plt",
+      "plt.pie()",
+      "plt.title()",
+      "plt.show()"
+    ],
+    "starterCode": "import matplotlib.pyplot as plt\n\nproducts = [\"Laptop\", \"Phone\", \"Tablet\", \"Watch\"]\nsales = [45, 30, 15, 10]\nplt.pie(sales, labels=products, autopct=\"%1.1f%%\")\nplt.title(\"Product Sales Share\")\nplt.show()\n",
+    "expectedOutcome": "Displays a labeled pie chart in the visual output panel."
+  },
+  {
+    "id": "VZ02",
+    "topic": "Data Visualization",
+    "chapterId": "ch7",
+    "difficulty": "Intermediate",
+    "source": "Textbook \u00a74.7 (pp. 206\u2013207) & Solved 9 (p. 213)",
+    "title": "Bar Chart & Scatter Plot from Stu_data.csv",
+    "prompt": "Read Stu_data.csv using Pandas and plot a Matplotlib bar chart of Name vs Marks with proper title, xlabel, and ylabel.",
+    "concepts": [
+      "pd.read_csv()",
+      "plt.bar()",
+      "plt.xlabel()",
+      "plt.ylabel()",
+      "plt.show()"
+    ],
+    "starterCode": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"Stu_data.csv\")\n# Plot bar chart of Name vs Marks\n",
+    "expectedOutcome": "Displays a bar chart comparing Sanskar, Sambriddhi, and Aurora."
+  },
+  {
+    "id": "SR01",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Basic",
+    "source": "Textbook Code Practice 11 (p. 218)",
+    "title": "Textbook Series (2, 3, 5, 8, 13...) for 10 Terms & Sum",
+    "prompt": "Write a program to generate the first 10 terms of the textbook series 2, 3, 5, 8, 13, 21, 34... and display both the terms and their total sum (374).",
+    "concepts": [
+      "for loop",
+      "variables",
+      "running total"
+    ],
+    "starterCode": "a = 2\nb = 3\ntotal = a + b\nprint(\"Series:\")\nprint(a, b, end=\" \")\n# Generate remaining 8 terms and add to total\n",
+    "expectedOutcome": "Prints 2 3 5 8 13 21 34 55 89 144 and Sum: 374."
+  },
+  {
+    "id": "SR02",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 18 (pp. 221\u2013222) & Gemini SR01",
+    "title": "User-Defined Function for N Terms of Textbook Series",
+    "prompt": "Write a function print_series(n) that prints the first n terms of 2, 3, 5, 8, 13... and returns their sum. Make sure n = 1 prints only '2' and n = 2 prints '2 3'.",
+    "concepts": [
+      "def",
+      "for loop",
+      "if-elif-else",
+      "return"
+    ],
+    "starterCode": "def print_series(n):\n    # Handle n=1, n=2, and n>2 cleanly\n    pass\n\nn = int(input(\"Enter number of terms: \"))\ns = print_series(n)\nprint(\"Sum:\", s)\n",
+    "expectedOutcome": "Prints exact n terms (even for n=1 or n=2) and their sum."
+  },
+  {
+    "id": "SR03",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Basic",
+    "source": "Textbook Code Practice 12 (p. 219) & Gemini SR02",
+    "title": "Sum & Count of Digits",
+    "prompt": "Write a non-void function sum_and_count_digits(num) that takes a positive integer and returns BOTH the sum of its digits and the total count of digits.",
+    "concepts": [
+      "def",
+      "while loop",
+      "% 10",
+      "// 10",
+      "multiple return"
+    ],
+    "starterCode": "def sum_and_count_digits(num):\n    total = 0\n    count = 0\n    # Use while num > 0\n    return total, count\n\nn = int(input(\"Enter a positive number: \"))\ns, c = sum_and_count_digits(n)\nprint(\"Sum:\", s, \"Digits:\", c)\n",
+    "expectedOutcome": "For 4509: Sum: 18 Digits: 4"
+  },
+  {
+    "id": "SR04",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Intermediate",
+    "source": "Textbook Code Practice 13\u201314 (pp. 219\u2013220) & Gemini SR03",
+    "title": "Sum of Factorial Series: 1! + 2! + ... + k!",
+    "prompt": "Write a function find_factorial(n) that returns n!. Ask the user for k and use find_factorial() in a loop to compute and display 1! + 2! + 3! + ... + k!.",
+    "concepts": [
+      "def",
+      "for loop",
+      "return",
+      "running total"
+    ],
+    "starterCode": "def find_factorial(n):\n    fact = 1\n    for i in range(1, n + 1):\n        fact = fact * i\n    return fact\n\nk = int(input(\"Enter k: \"))\n",
+    "expectedOutcome": "For k=4: 1 + 2 + 6 + 24 = 33"
+  },
+  {
+    "id": "SR05",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Intermediate",
+    "source": "Gemini SR05 (Audited)",
+    "title": "Alternating Series: 1 - 2 + 3 - 4 + ...",
+    "prompt": "Write a function alternating_sum(n) that computes the sum of the first n terms of 1 - 2 + 3 - 4 + 5 - ... and returns the sum.",
+    "concepts": [
+      "def",
+      "for loop",
+      "if-else",
+      "%",
+      "return"
+    ],
+    "starterCode": "def alternating_sum(n):\n    # Add odd terms, subtract even terms\n    pass\n\nn = int(input(\"Enter n: \"))\nprint(\"Alternating sum:\", alternating_sum(n))\n",
+    "expectedOutcome": "For n=5: 3; for n=6: -3"
+  },
+  {
+    "id": "SR06",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "Gemini SR06 (Audited)",
+    "title": "Palindrome Numbers in a Range",
+    "prompt": "Write two functions: reverse_number(num) and is_palindrome(num). Ask the user for a and b and print all palindrome numbers between a and b inclusive.",
+    "concepts": [
+      "def",
+      "while loop",
+      "% 10",
+      "// 10",
+      "if"
+    ],
+    "starterCode": "def reverse_number(num):\n    rev = 0\n    while num > 0:\n        rev = rev * 10 + (num % 10)\n        num = num // 10\n    return rev\n\n# Define is_palindrome(num) and print palindromes from a to b\n",
+    "expectedOutcome": "Prints all palindromes in [a, b] (e.g., 100 to 130 -> 101, 111, 121)."
+  },
+  {
+    "id": "SR07",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "GPT SR07 & SR11",
+    "title": "Textbook Series Terms Below a Limit + Even Count",
+    "prompt": "Generate terms of the textbook series 2, 3, 5, 8, 13... using a while loop as long as the term <= limit (entered by user). Print the terms and count how many of them are even.",
+    "concepts": [
+      "while loop",
+      "condition",
+      "counter",
+      "%"
+    ],
+    "starterCode": "limit = int(input(\"Enter maximum term limit: \"))\n",
+    "expectedOutcome": "For limit=40: 2 3 5 8 13 21 34 (Even count: 3)."
+  },
+  {
+    "id": "SR08",
+    "topic": "Important Series",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "Gemini SR09 (Audited)",
+    "title": "Textbook Series Analysis: Even Sum, Prime Sum & Digit-Sum Count",
+    "prompt": "Generate the first n terms of 2, 3, 5, 8, 13... in a list, then using helper functions compute: (1) sum of even terms, (2) sum of prime terms, and (3) count of terms whose digit sum > 5.",
+    "concepts": [
+      "def",
+      "list",
+      "for loop",
+      "while loop",
+      "conditions"
+    ],
+    "starterCode": "# Build textbook series list and analyze even sum, prime sum, and digit-sum > 5\n",
+    "expectedOutcome": "Prints generated series and all 3 summary statistics."
+  },
+  {
+    "id": "CC01",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Intermediate",
+    "source": "GPT CC01 & CC03",
+    "title": "Save 5 Names & Safe Read",
+    "prompt": "Ask the user for 5 student names and save them to class_names.txt. Then ask for a filename to read using try-except FileNotFoundError and display its lines cleanly.",
+    "concepts": [
+      "input()",
+      "for loop",
+      "open('w')",
+      "try-except FileNotFoundError"
+    ],
+    "starterCode": "# Save 5 names to class_names.txt, then safely read a user-specified file\n",
+    "expectedOutcome": "Writes 5 names and reads safely without crashing on bad filenames."
+  },
+  {
+    "id": "CC02",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "GPT CC07 & Gemini CB02",
+    "title": "Safe Division Logger",
+    "prompt": "Ask for two integers, handle ValueError and ZeroDivisionError using try-except, and ONLY inside the else block append the successful calculation (e.g., '10 / 2 = 5.0\\n') into calc_history.txt. Display 'Finished' in finally.",
+    "concepts": [
+      "try-except-else-finally",
+      "mode 'a'",
+      "write()"
+    ],
+    "starterCode": "# Handle ValueError & ZeroDivisionError; append valid results in else\n",
+    "expectedOutcome": "Logs only valid calculations to calc_history.txt."
+  },
+  {
+    "id": "CC03",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "GPT CC08 & Gemini CB01",
+    "title": "Textbook Series Report File",
+    "prompt": "Write a function generate_series(n) returning the first n terms of 2, 3, 5, 8, 13... Save each term as 'Term 1: 2 (Even)' or '(Odd)' into series_analysis.txt, and write the total sum at the bottom.",
+    "concepts": [
+      "def",
+      "list",
+      "if-else",
+      "with open('w')",
+      "write()"
+    ],
+    "starterCode": "# Generate series and write labeled Even/Odd report to series_analysis.txt\n",
+    "expectedOutcome": "Creates series_analysis.txt with numbered terms, parity, and sum."
+  },
+  {
+    "id": "CC04",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "GPT CC09 & CC12",
+    "title": "CSV Marks Summary with Missing-File Safety",
+    "prompt": "Ask for a CSV filename (e.g., data.csv). Use try-except FileNotFoundError and csv.reader() to skip the header, find total, average, and highest marks, and write the summary into marks_summary.txt.",
+    "concepts": [
+      "csv.reader()",
+      "try-except",
+      "loop",
+      "comparison",
+      "file write"
+    ],
+    "starterCode": "import csv\n\n# Safely read CSV, compute total, average, highest, and save marks_summary.txt\n",
+    "expectedOutcome": "Writes marks_summary.txt or handles missing file cleanly."
+  },
+  {
+    "id": "CC05",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "Gemini CB03 (Audited)",
+    "title": "Electricity Bill Calculator from CSV",
+    "prompt": "Create electricity_bills.csv (CustomerID,Name,Units \u2014 include one bad row like 'C3,Rohan,abc'). Write calculate_bill(units) (first 100 @ Rs.5, next 100 @ Rs.8, above 200 @ Rs.12). Read with csv.reader(), skip corrupted rows via try-except ValueError, and write valid bills to bill_summary.txt.",
+    "concepts": [
+      "def",
+      "csv.reader()",
+      "if-elif-else",
+      "try-except",
+      "write()"
+    ],
+    "starterCode": "import csv\n\nwith open(\"electricity_bills.csv\", \"w\") as f:\n    f.write(\"CustomerID,Name,Units\\nC1,Aarav,150\\nC2,Sita,240\\nC3,Rohan,abc\\n\")\n\ndef calculate_bill(units):\n    # Compute slab-based bill\n    pass\n",
+    "expectedOutcome": "Writes bills for Aarav (900) and Sita (1780) to bill_summary.txt and skips Rohan safely."
+  },
+  {
+    "id": "CC06",
+    "topic": "Combined Challenges",
+    "chapterId": "ch8",
+    "difficulty": "Challenging",
+    "source": "Gemini CB10 (Audited)",
+    "title": "Class 10 Marksheet Generator (Pandas + Validation)",
+    "prompt": "Read result.csv with Pandas inside try-except FileNotFoundError. Validate marks (0\u2013100), calculate Total and Percentage for each student using a loop, assign Pass/Fail (Pass only if all 4 subjects >= 35), build a clean DataFrame, and save to final_marksheet.csv with index=False.",
+    "concepts": [
+      "pd.read_csv()",
+      "try-except",
+      "for loop",
+      "pd.DataFrame()",
+      "to_csv(index=False)"
+    ],
+    "starterCode": "import pandas as pd\n\n# Load result.csv safely, compute Total/Percentage/Result, save final_marksheet.csv\n",
+    "expectedOutcome": "Generates final_marksheet.csv without index column."
+  }
+]

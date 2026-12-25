@@ -1,0 +1,606 @@
+[
+  {
+    "id": "quiz_ch1",
+    "chapterId": "ch1",
+    "title": "Chapter 1 Quiz: Python Basics, Decisions & Loops",
+    "description": "Official textbook MCQs from Unit 4, Section 4.1 (pp. 151\u2013152).",
+    "questions": [
+      {
+        "id": "q1_1",
+        "prompt": "Which statement is used to display output in Python?",
+        "options": [
+          "input()",
+          "print()",
+          "display()",
+          "output()"
+        ],
+        "answerIndex": 1,
+        "explanation": "print() displays output data on the screen (p. 142)."
+      },
+      {
+        "id": "q1_2",
+        "prompt": "Which of the following is NOT a valid Python data type mentioned in the textbook?",
+        "options": [
+          "int",
+          "float",
+          "character",
+          "bool"
+        ],
+        "answerIndex": 2,
+        "explanation": "Python uses int, float, str, and bool; there is no separate 'character' data type (p. 142\u2013143)."
+      },
+      {
+        "id": "q1_3",
+        "prompt": "What type of values does the Boolean data type hold?",
+        "options": [
+          "Whole numbers",
+          "Decimal numbers",
+          "Text",
+          "True or False"
+        ],
+        "answerIndex": 3,
+        "explanation": "Boolean (bool) holds only True or False (p. 143)."
+      },
+      {
+        "id": "q1_4",
+        "prompt": "Which of the following is an example of a relational operator?",
+        "options": [
+          "+",
+          "*",
+          "==",
+          "and"
+        ],
+        "answerIndex": 2,
+        "explanation": "== checks if two values are equal; + and * are arithmetic, and 'and' is logical (p. 144)."
+      },
+      {
+        "id": "q1_5",
+        "prompt": "Which logical operator returns True if BOTH conditions are true?",
+        "options": [
+          "or",
+          "not",
+          "and",
+          "!="
+        ],
+        "answerIndex": 2,
+        "explanation": "'and' returns True only when both conditions evaluate to True (p. 144)."
+      },
+      {
+        "id": "q1_6",
+        "prompt": "What is the purpose of the if statement in Python?",
+        "options": [
+          "To repeat a block of code.",
+          "To define a function.",
+          "To execute a block of code only if a condition is true.",
+          "To store multiple items in a single variable."
+        ],
+        "answerIndex": 2,
+        "explanation": "An if statement runs its indented block only when its condition is True (p. 144\u2013145)."
+      },
+      {
+        "id": "q1_7",
+        "prompt": "Which conditional statement allows you to check multiple conditions in sequence?",
+        "options": [
+          "if",
+          "if-else",
+          "nested if",
+          "if-elif-else"
+        ],
+        "answerIndex": 3,
+        "explanation": "if-elif-else checks conditions one by one in sequence (p. 146)."
+      },
+      {
+        "id": "q1_8",
+        "prompt": "What is the term for repeating a block of code multiple times?",
+        "options": [
+          "Selection",
+          "Iteration",
+          "Condition",
+          "Assignment"
+        ],
+        "answerIndex": 1,
+        "explanation": "Iteration is the process of repeating a task until a condition is satisfied (p. 148)."
+      },
+      {
+        "id": "q1_9",
+        "prompt": "Which type of loop is used when you know the number of times you want to repeat a block of code?",
+        "options": [
+          "while loop",
+          "for loop",
+          "if loop",
+          "nested loop"
+        ],
+        "answerIndex": 1,
+        "explanation": "The textbook states a 'for loop' is used when we know how many times to repeat (p. 148)."
+      },
+      {
+        "id": "q1_10",
+        "prompt": "Which data structure is used to store multiple items in a single variable, like [\"Computer\", \"Science\", 20, True]?",
+        "options": [
+          "String",
+          "Tuple",
+          "List",
+          "Dictionary"
+        ],
+        "answerIndex": 2,
+        "explanation": "Square brackets [...] define a Python List (p. 150)."
+      }
+    ]
+  },
+  {
+    "id": "quiz_ch2",
+    "chapterId": "ch2",
+    "title": "Chapter 2 Quiz: User-Defined Functions & Scope",
+    "description": "Official textbook MCQs from Unit 4, Section 4.2 (pp. 163\u2013164).",
+    "questions": [
+      {
+        "id": "q2_1",
+        "prompt": "Which keyword is used to define a user-defined function in Python?",
+        "options": [
+          "function",
+          "define",
+          "def",
+          "func"
+        ],
+        "answerIndex": 2,
+        "explanation": "A function definition always begins with def (p. 154)."
+      },
+      {
+        "id": "q2_2",
+        "prompt": "What are the values passed to a function when it is called known as?",
+        "options": [
+          "Parameters",
+          "Arguments",
+          "Return values",
+          "Scope"
+        ],
+        "answerIndex": 1,
+        "explanation": "Arguments are the values provided in the function call statement (p. 157)."
+      },
+      {
+        "id": "q2_3",
+        "prompt": "The part of the program where a function or variable can be accessed is called its:",
+        "options": [
+          "Parameter",
+          "Argument",
+          "Return type",
+          "Scope"
+        ],
+        "answerIndex": 3,
+        "explanation": "Scope determines where variables and functions are accessible (p. 155, 158)."
+      },
+      {
+        "id": "q2_4",
+        "prompt": "Variables declared inside a function have:",
+        "options": [
+          "Global scope",
+          "Local scope",
+          "Unlimited scope",
+          "No scope"
+        ],
+        "answerIndex": 1,
+        "explanation": "Variables created inside a function have local scope and exist only inside that function (p. 156, 158)."
+      },
+      {
+        "id": "q2_5",
+        "prompt": "What does the return statement do in a Python function?",
+        "options": [
+          "Prints output to the console.",
+          "Takes input from the user.",
+          "Sends a value back to the caller of the function.",
+          "Defines the function."
+        ],
+        "answerIndex": 2,
+        "explanation": "return sends a computed value back to the calling part of the program (p. 156, 161)."
+      },
+      {
+        "id": "q2_6",
+        "prompt": "What are the values specified in the function header within parentheses called?",
+        "options": [
+          "Arguments",
+          "Parameters",
+          "Return values",
+          "Local variables"
+        ],
+        "answerIndex": 1,
+        "explanation": "Parameters are listed in parentheses in the def function header (p. 157)."
+      },
+      {
+        "id": "q2_7",
+        "prompt": "What type of argument allows you to call a function by specifying the parameter names?",
+        "options": [
+          "Positional arguments",
+          "Default arguments",
+          "Keyword arguments",
+          "Required arguments"
+        ],
+        "answerIndex": 2,
+        "explanation": "Keyword (named) arguments let you pass values in any order by naming parameters (p. 160)."
+      },
+      {
+        "id": "q2_8",
+        "prompt": "A function that performs an action but does not explicitly return a value is referred to as a:",
+        "options": [
+          "Non-void function",
+          "Void function",
+          "Recursive function",
+          "Anonymous function"
+        ],
+        "answerIndex": 1,
+        "explanation": "Void functions do not return a computed value (they return None) (p. 161\u2013162)."
+      },
+      {
+        "id": "q2_9",
+        "prompt": "Can a Python function return multiple values?",
+        "options": [
+          "No",
+          "Yes, as a list",
+          "Yes, as a tuple",
+          "Yes, directly separated by commas (packed as a tuple)"
+        ],
+        "answerIndex": 2,
+        "explanation": "Writing 'return a, b, c' returns multiple values packed as a tuple, which can also be unpacked (pp. 162\u2013163)."
+      }
+    ]
+  },
+  {
+    "id": "quiz_ch3_4",
+    "chapterId": "ch4",
+    "title": "Chapters 3 & 4 Quiz: Libraries, Turtle & Error Handling",
+    "description": "Official textbook MCQs from Unit 4, Sections 4.3\u20134.5 (pp. 185\u2013186).",
+    "questions": [
+      {
+        "id": "q34_1",
+        "prompt": "A collection of modules that together supply specific needs or applications is called a:",
+        "options": [
+          "Module",
+          "Package",
+          "Library",
+          "Function"
+        ],
+        "answerIndex": 2,
+        "explanation": "A library is a collection of modules/packages providing specific capabilities (p. 166)."
+      },
+      {
+        "id": "q34_2",
+        "prompt": "Which of the following is a popular Python library used for data manipulation and analysis?",
+        "options": [
+          "Math",
+          "Random",
+          "Pandas",
+          "Turtle"
+        ],
+        "answerIndex": 2,
+        "explanation": "Pandas is designed for data manipulation, CSV tables, and analysis (p. 166, 170)."
+      },
+      {
+        "id": "q34_3",
+        "prompt": "Which statement is used to access modules or files from a Python package?",
+        "options": [
+          "include",
+          "use",
+          "import",
+          "access"
+        ],
+        "answerIndex": 2,
+        "explanation": "Python uses the import statement (p. 166\u2013167)."
+      },
+      {
+        "id": "q34_4",
+        "prompt": "Which of the following IS a valid standard way to import in Python?",
+        "options": [
+          "from module_name get function_name",
+          "get function_name from module_name",
+          "import module_name as alias",
+          "use module_name"
+        ],
+        "answerIndex": 2,
+        "explanation": "'import module_name as alias' (e.g., import pandas as pd) is valid syntax (p. 168)."
+      },
+      {
+        "id": "q34_5",
+        "prompt": "Which Python library provides functions for generating random numbers?",
+        "options": [
+          "Math",
+          "Random",
+          "Pandas",
+          "Matplotlib"
+        ],
+        "answerIndex": 1,
+        "explanation": "The random module provides randint(), randrange(), choice(), and random() (p. 169)."
+      },
+      {
+        "id": "q34_6",
+        "prompt": "What type of error occurs when code violates the rules of Python's syntax (e.g., missing a colon)?",
+        "options": [
+          "Runtime Error",
+          "Logical Error",
+          "Syntax Error",
+          "Exception"
+        ],
+        "answerIndex": 2,
+        "explanation": "Syntax errors break Python's grammar rules before execution (p. 181)."
+      },
+      {
+        "id": "q34_7",
+        "prompt": "Errors detected during program execution are called:",
+        "options": [
+          "Syntax Errors",
+          "Logical Errors",
+          "Exceptions",
+          "Warnings"
+        ],
+        "answerIndex": 2,
+        "explanation": "Errors detected during execution are called exceptions (p. 183)."
+      },
+      {
+        "id": "q34_8",
+        "prompt": "Which block is used to test a block of code for potential errors in Python?",
+        "options": [
+          "catch",
+          "handle",
+          "try",
+          "error"
+        ],
+        "answerIndex": 2,
+        "explanation": "The try block lets Python test risky code for exceptions (p. 184)."
+      },
+      {
+        "id": "q34_9",
+        "prompt": "Which block in error handling ALWAYS executes, regardless of whether an exception occurred or not?",
+        "options": [
+          "else",
+          "finally",
+          "except",
+          "try"
+        ],
+        "answerIndex": 1,
+        "explanation": "The finally block always runs, typically for cleanup tasks (p. 184)."
+      },
+      {
+        "id": "q34_10",
+        "prompt": "In a try-except-else statement, when does the else block run?",
+        "options": [
+          "Whenever an exception happens",
+          "Only when NO exception occurs in the try block",
+          "Before the try block",
+          "Every time, even if there is an error"
+        ],
+        "answerIndex": 1,
+        "explanation": "else runs only when the try block succeeds without raising any exception (p. 184)."
+      }
+    ]
+  },
+  {
+    "id": "quiz_ch5_6",
+    "chapterId": "ch6",
+    "title": "Chapters 5 & 6 Quiz: File Handling, CSV & Pandas",
+    "description": "Official textbook MCQs from Unit 4, Section 4.6 (pp. 202\u2013203).",
+    "questions": [
+      {
+        "id": "q56_1",
+        "prompt": "Which Python library is particularly useful for simplifying file handling of structured data like CSV files?",
+        "options": [
+          "math",
+          "random",
+          "pandas",
+          "turtle"
+        ],
+        "answerIndex": 2,
+        "explanation": "Pandas simplifies reading, filtering, and writing structured CSV tables (p. 191, 198)."
+      },
+      {
+        "id": "q56_2",
+        "prompt": "What is the primary function used in Pandas to read data from a CSV file?",
+        "options": [
+          "open()",
+          "read_file()",
+          "pd.read_csv()",
+          "df.read_csv()"
+        ],
+        "answerIndex": 2,
+        "explanation": "pd.read_csv(filename) loads CSV data into a DataFrame (p. 198)."
+      },
+      {
+        "id": "q56_3",
+        "prompt": "When reading a CSV file with Pandas, which parameter in read_csv() specifies the separator between values (p. 202)?",
+        "options": [
+          "separator",
+          "sep",
+          "delimiter (also accepted in p. 198)",
+          "value_sep"
+        ],
+        "answerIndex": 1,
+        "explanation": "In Pandas, sep=',' is the standard parameter (p. 202 answer key; delimiter=',' is also an alias shown on p. 198)."
+      },
+      {
+        "id": "q56_4",
+        "prompt": "What attribute of a Pandas DataFrame obtains the header or field names after reading a CSV file?",
+        "options": [
+          "headers",
+          "columns",
+          "fields",
+          "names"
+        ],
+        "answerIndex": 1,
+        "explanation": "df.columns returns the column headings (p. 199)."
+      },
+      {
+        "id": "q56_5",
+        "prompt": "Which Pandas method is used to write a DataFrame to a CSV file?",
+        "options": [
+          "write_csv()",
+          "to_file()",
+          "df.to_csv()",
+          "pd.write_csv()"
+        ],
+        "answerIndex": 2,
+        "explanation": "df.to_csv(filename, index=False) saves a DataFrame to a CSV file (p. 200)."
+      },
+      {
+        "id": "q56_6",
+        "prompt": "When writing a DataFrame to a CSV file using to_csv(), what does index=False do?",
+        "options": [
+          "It includes the index as a column in the CSV.",
+          "It removes the header row from the CSV.",
+          "It excludes the index column from the CSV.",
+          "It sorts the data based on the index."
+        ],
+        "answerIndex": 2,
+        "explanation": "index=False prevents Pandas from writing row index numbers (0, 1, 2...) into the CSV (p. 200)."
+      },
+      {
+        "id": "q56_7",
+        "prompt": "What is the default separator used by Pandas when reading or writing CSV files?",
+        "options": [
+          "semicolon (;)",
+          "tab (\\t)",
+          "comma (,)",
+          "space ( )"
+        ],
+        "answerIndex": 2,
+        "explanation": "CSV stands for Comma Separated Values; comma (,) is the default separator (p. 200)."
+      },
+      {
+        "id": "q56_8",
+        "prompt": "Which mode should be used with open() if you want to read an existing file?",
+        "options": [
+          "\"w\"",
+          "\"a\"",
+          "\"r\"",
+          "\"x\""
+        ],
+        "answerIndex": 2,
+        "explanation": "\"r\" opens a file in read-only mode (p. 192)."
+      },
+      {
+        "id": "q56_9",
+        "prompt": "Which mode will overwrite a file if it exists or create a new file if it doesn't?",
+        "options": [
+          "\"r\"",
+          "\"a\"",
+          "\"w\"",
+          "\"x\""
+        ],
+        "answerIndex": 2,
+        "explanation": "\"w\" creates a new file or overwrites an existing one; \"a\" appends instead (p. 192)."
+      },
+      {
+        "id": "q56_10",
+        "prompt": "Which Pandas function creates a DataFrame from a dictionary or a list of lists?",
+        "options": [
+          "read_csv()",
+          "to_csv()",
+          "pd.DataFrame()",
+          "create_df()"
+        ],
+        "answerIndex": 2,
+        "explanation": "pd.DataFrame(data, columns=...) creates a DataFrame table (p. 199)."
+      }
+    ]
+  },
+  {
+    "id": "quiz_ch7_8",
+    "chapterId": "ch7",
+    "title": "Chapters 7 & 8 Quiz: Data Visualization & Textbook Series",
+    "description": "Official textbook MCQs from Unit 4, Section 4.7 (pp. 225\u2013226) plus Textbook Series verification.",
+    "questions": [
+      {
+        "id": "q78_1",
+        "prompt": "What is the primary goal of data visualization?",
+        "options": [
+          "To store data efficiently.",
+          "To perform complex calculations on data.",
+          "To understand data through visual context.",
+          "To secure data from unauthorized access."
+        ],
+        "answerIndex": 2,
+        "explanation": "Data visualization shows data using charts/graphs so trends and patterns are easy to understand (p. 205)."
+      },
+      {
+        "id": "q78_2",
+        "prompt": "Which is a popular Python library for creating basic graphs like line charts, bar charts, and pie charts?",
+        "options": [
+          "Seaborn",
+          "Plotly",
+          "Matplotlib",
+          "Pandas"
+        ],
+        "answerIndex": 2,
+        "explanation": "Matplotlib is Python's foundational plotting library (p. 206)."
+      },
+      {
+        "id": "q78_3",
+        "prompt": "Which type of plot uses dots to represent relationships between variables?",
+        "options": [
+          "Bar chart",
+          "Line chart",
+          "Scatter plot",
+          "Pie plot"
+        ],
+        "answerIndex": 2,
+        "explanation": "Scatter plots use dots to show relationships between two variables (p. 206)."
+      },
+      {
+        "id": "q78_4",
+        "prompt": "Which data visualization library is built on Matplotlib and offers statistical visualizations with less code?",
+        "options": [
+          "Plotly",
+          "Pandas",
+          "Seaborn",
+          "Turtle"
+        ],
+        "answerIndex": 2,
+        "explanation": "Seaborn is built on top of Matplotlib and works well with Pandas DataFrames (p. 207)."
+      },
+      {
+        "id": "q78_5",
+        "prompt": "Which Plotly Express function creates a line chart?",
+        "options": [
+          "px.scatter()",
+          "px.line()",
+          "px.bar()",
+          "px.pie()"
+        ],
+        "answerIndex": 1,
+        "explanation": "px.line() draws line charts in Plotly Express (p. 210)."
+      },
+      {
+        "id": "q78_6",
+        "prompt": "Which Matplotlib function is used to create a pie chart?",
+        "options": [
+          "plt.scatter()",
+          "plt.plot()",
+          "plt.bar()",
+          "plt.pie()"
+        ],
+        "answerIndex": 3,
+        "explanation": "plt.pie() draws circular percentage charts (p. 212)."
+      },
+      {
+        "id": "q78_7",
+        "prompt": "Which Plotly Express function creates a bar chart?",
+        "options": [
+          "px.scatter()",
+          "px.line()",
+          "px.bar()",
+          "px.histogram()"
+        ],
+        "answerIndex": 2,
+        "explanation": "px.bar() creates bar charts in Plotly Express (p. 210)."
+      },
+      {
+        "id": "q78_8",
+        "prompt": "In the Class 10 textbook series (Code Practice 11 & 18, pp. 218\u2013221), what are the first two starting terms and the 8th term?",
+        "options": [
+          "Starts with 0, 1; 8th term is 13",
+          "Starts with 1, 1; 8th term is 21",
+          "Starts with 2, 3; 8th term is 55",
+          "Starts with 2, 4; 8th term is 64"
+        ],
+        "answerIndex": 2,
+        "explanation": "The textbook series is 2, 3, 5, 8, 13, 21, 34, 55, 89, 144 \u2014 the 8th term is 55 and the 10-term sum is 374 (p. 218)."
+      }
+    ]
+  }
+]

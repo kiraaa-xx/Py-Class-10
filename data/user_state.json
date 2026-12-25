@@ -1,0 +1,401 @@
+{
+  "completedTopics": [
+    "ch1_conditionals",
+    "ch1_loops_lists",
+    "ch1_io_datatypes",
+    "ch2_scope_return",
+    "ch3_libraries",
+    "ch2_functions_basics",
+    "ch3_turtle",
+    "ch4_error_types",
+    "ch4_try_except"
+  ],
+  "completedExercises": [
+    "BP01",
+    "BP02",
+    "BP03",
+    "BP04",
+    "BP05",
+    "FN04",
+    "FN05",
+    "FN06",
+    "LB01",
+    "LB02",
+    "LB03",
+    "LB04",
+    "EH01",
+    "EH02",
+    "EH03",
+    "EH04",
+    "EH05",
+    "EH06",
+    "EH07",
+    "FH01",
+    "FH05",
+    "FH06",
+    "FH09",
+    "FH02"
+  ],
+  "quizScores": {
+    "quiz_ch1": {
+      "title": "Chapter 1 Quiz: Python Basics, Decisions & Loops",
+      "lastScore": 9,
+      "total": 10,
+      "lastPercent": 90,
+      "bestPercent": 90,
+      "attempts": 1,
+      "updatedAt": "2026-12-17 12:04"
+    },
+    "quiz_ch2": {
+      "title": "Chapter 2 Quiz: User-Defined Functions & Scope",
+      "lastScore": 7,
+      "total": 9,
+      "lastPercent": 78,
+      "bestPercent": 78,
+      "attempts": 1,
+      "updatedAt": "2026-12-17 12:12"
+    }
+  },
+  "savedPrograms": [
+    {
+      "id": "899d0281c78e",
+      "name": "Whole error and exception handling",
+      "topic": "Error Handling",
+      "code": "try:\n    # Error auna sakne code\n    a = int(input(\"Enter first number: \"))\n    b = int(input(\"Enter second number: \"))\n\n    result = a / b\n    print(\"Result:\", result)\n\n    file = open(\"student.txt\", \"r\")\n    print(file.read())\n    file.close()\n\nexcept ZeroDivisionError:\n    # it handles division by zero\n    print(\"Cannot divide by zero!\")\n\nexcept ValueError:\n    #it handles invalid input\n    print(\"Please enter integers only!\")\n\nexcept FileNotFoundError:\n    # it hanldles missing file\n    print(\"File not found!\")\n\nelse:\n    # it runs only if no exception occurs\n    print(\"Program executed successfully!\")\n\nfinally:\n    # it allways executes\n    print(\"Program completed!\")",
+      "questionId": "",
+      "createdAt": "2026-12-25 00:46",
+      "updatedAt": "2026-12-25 00:48"
+    },
+    {
+      "id": "ed2c67aa65bf",
+      "name": "TURTLE ALL",
+      "topic": "Libraries & Turtle",
+      "code": "import turtle\nt=turtle.Turtle()\n#same varaible can be anything tho. until you do\n# import turtle as kris\n#you can do k=kris.Turtle()\n#TRAINGLE\nt.color(\"Red\")\nt.fillcolor('purple')\nt.begin_fill()\n#t.fillcolor('purple')\n# YOUR CHOICE, A.T.M BEFORE t.begin_fill()\n#t.begin_fill()\n# ALWAYS BEFORE STARTING DRAWING\nfor _ in range(3):\n    t.forward(100)\n    t.left(120)\nt.end_fill()\n# t.end() ALWAYS BEFORE PENUP\nt.penup()\n# t.pendup() means no drawing, pen is in air\nt.right(90)\nt.forward(20)\nt.pendown()\n# t.pendown() means pen is on paper\n#TRIANGLE DONE\n\n#SQUARE\nt.color('blue')\nt.fillcolor('yellow')\nt.begin_fill()\nfor _ in range(4):\n    t.forward(100)\n    t.left(90)\nt.end_fill()\nt.penup()\nt.right(90)\nt.forward(20)\nt.left(90)\nt.forward(100)\nt.pendown()\n#SQUARE DONE\n\n#RECTANGLE\nt.color('white')\nt.fillcolor('green')\nt.begin_fill()\nt.right(180)\nt.forward(200)\nt.left(90)\nt.forward(100)\nt.left(90)\nt.forward(200)\nt.left(90)\nt.forward(100)\nt.end_fill()\nt.penup()\n#RECTANGLE DONE\n\nt.hideturtle() #or t.ht()\n#to hide cursor\n#t.st() or t.showturtle() \n# to show cursor\n\nturtle.done()\n#for our course its optional but write it when whole drawing is done",
+      "questionId": "EH01",
+      "createdAt": "2026-12-25 00:08",
+      "updatedAt": "2026-12-25 00:18"
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": "2b5d19d54a",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:10"
+    },
+    {
+      "id": "b63bb890ce",
+      "kind": "ai_review",
+      "title": "AI review (error): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:10"
+    },
+    {
+      "id": "23a944681c",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:04"
+    },
+    {
+      "id": "f378f90db8",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:02"
+    },
+    {
+      "id": "31009de3cb",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:01"
+    },
+    {
+      "id": "264f3deed8",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:00"
+    },
+    {
+      "id": "9397d39e72",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): FH03: Read First 10 Characters & First Line",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 12:00"
+    },
+    {
+      "id": "f0d8b7a37c",
+      "kind": "lesson",
+      "title": "Completed lesson: 4.2 Handling Exceptions: try, except, else & finally",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "a691c73402",
+      "kind": "lesson",
+      "title": "Completed lesson: 4.1 Errors vs Exceptions (Syntax, Runtime & Logical)",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "8c59cface9",
+      "kind": "practice",
+      "title": "Completed exercise: FH02: Write, Append & Read data.txt",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "b67ed3cb73",
+      "kind": "practice",
+      "title": "Completed exercise: FH09: Split Pass & Fail Students Using writelines()",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "45ecfc6a9a",
+      "kind": "practice",
+      "title": "Completed exercise: FH06: Safe New File Creation with 'x' Mode",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "2a29976a66",
+      "kind": "practice",
+      "title": "Completed exercise: FH05: Manage student.txt (Write, Read, Append)",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "c3472f1fc8",
+      "kind": "practice",
+      "title": "Completed exercise: FH01: Write Personal Info to a File",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "7072ecc2c6",
+      "kind": "practice",
+      "title": "Completed exercise: EH07: Crash-Proof Menu Calculator",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "e88285ca4c",
+      "kind": "practice",
+      "title": "Completed exercise: EH06: Sum Valid Numbers & Skip Corrupted Lines",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "38934e0368",
+      "kind": "practice",
+      "title": "Completed exercise: EH05: Retry Loop Until Valid Positive Float",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "9ca1a1186b",
+      "kind": "practice",
+      "title": "Completed exercise: EH04: List Subject Lookup with IndexError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "637b066a8a",
+      "kind": "practice",
+      "title": "Completed exercise: EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:49"
+    },
+    {
+      "id": "37c465cb64",
+      "kind": "program",
+      "title": "Saved program: Whole error and exception handling",
+      "detail": "Topic: Error Handling",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:48"
+    },
+    {
+      "id": "5b299b6911",
+      "kind": "program",
+      "title": "Saved program: Whole error and exception handling",
+      "detail": "Topic: Error Handling",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:47"
+    },
+    {
+      "id": "2a2ca1a89d",
+      "kind": "program",
+      "title": "Saved program: Whole error and exception handling",
+      "detail": "Topic: Error Handling",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:46"
+    },
+    {
+      "id": "fd15f5c94c",
+      "kind": "ai_review",
+      "title": "AI review (pass): EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:46"
+    },
+    {
+      "id": "5d3bd108fd",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:46"
+    },
+    {
+      "id": "e97e1b15fe",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:42"
+    },
+    {
+      "id": "df73bc6065",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:42"
+    },
+    {
+      "id": "7a56efbd03",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH03: Safe File Reader with FileNotFoundError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:40"
+    },
+    {
+      "id": "89fe48a551",
+      "kind": "practice",
+      "title": "Completed exercise: EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:37"
+    },
+    {
+      "id": "c82b42f380",
+      "kind": "ai_review",
+      "title": "AI review (pass): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:37"
+    },
+    {
+      "id": "ee166b6473",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:36"
+    },
+    {
+      "id": "d9455f98ca",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:36"
+    },
+    {
+      "id": "f196123bb4",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:35"
+    },
+    {
+      "id": "ae4769b684",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:35"
+    },
+    {
+      "id": "3ea28a8467",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:35"
+    },
+    {
+      "id": "e2a47f8292",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH02: Complete try-except-else-finally Flow",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:34"
+    },
+    {
+      "id": "86286ff5d3",
+      "kind": "practice",
+      "title": "Completed exercise: EH01: Handle ZeroDivisionError & ValueError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:33"
+    },
+    {
+      "id": "d2e802e1ca",
+      "kind": "ai_review",
+      "title": "AI review (pass): EH01: Handle ZeroDivisionError & ValueError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:33"
+    },
+    {
+      "id": "36171cd637",
+      "kind": "ai_review",
+      "title": "AI review (needs_work): EH01: Handle ZeroDivisionError & ValueError",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:33"
+    },
+    {
+      "id": "3aba05d8e4",
+      "kind": "ai_review",
+      "title": "AI review (pass): EXAMPLE: Runtime vs Logical Error Demonstration (pp. 182\u2013183)",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:28"
+    },
+    {
+      "id": "a7392991ed",
+      "kind": "practice",
+      "title": "Completed exercise: LB04: Dashed Line Using penup() and pendown()",
+      "detail": "",
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:25"
+    }
+  ]
+}

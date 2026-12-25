@@ -1,0 +1,873 @@
+[
+  {
+    "id": "ch1",
+    "number": 1,
+    "title": "Revision of Python Basics",
+    "textbookRef": "Unit 4, \u00a74.1 (pp. 141\u2013153)",
+    "summary": "I/O statements, data types, variables, operators, conditional statements, loops, and lists.",
+    "topics": [
+      {
+        "id": "ch1_io_datatypes",
+        "title": "1.1 I/O, Data Types, Variables & Operators",
+        "textbookRef": "pp. 141\u2013144, Sample Prog 1 (p. 188)",
+        "explanation": "Python uses print() to show output on screen and input() to take input from the user. input() always gives text (a string), so we wrap it with int() or float() when doing math. Variables act like named containers storing values of types int, float, str, or bool, and operators perform arithmetic, comparisons, and logical checks.",
+        "definitions": [
+          {
+            "term": "print()",
+            "meaning": "Displays output data on the screen."
+          },
+          {
+            "term": "input()",
+            "meaning": "Takes input from the user as a string."
+          },
+          {
+            "term": "Integer (int)",
+            "meaning": "Whole numbers without decimals (e.g., -3, 0, 15)."
+          },
+          {
+            "term": "Float (float)",
+            "meaning": "Numbers with decimal points (e.g., 3.14, -0.5)."
+          },
+          {
+            "term": "String (str)",
+            "meaning": "Text enclosed in quotes (e.g., \"Hello\", \"Bhaktapur1\")."
+          },
+          {
+            "term": "Boolean (bool)",
+            "meaning": "Holds only True or False."
+          },
+          {
+            "term": "Identifier",
+            "meaning": "Name given to variables, functions, or other program units."
+          }
+        ],
+        "syntax": "name = input(\"Enter name: \")\nnum = int(input(\"Enter integer: \"))\n# Arithmetic: +  -  *  /  %  **  //\n# Relational: ==  !=  >  <  >=  <=\n# Logical: and  or  not",
+        "examples": [
+          {
+            "title": "Sum of Two Numbers (Textbook Sample 1, p. 188)",
+            "code": "x = int(input(\"Enter first number: \"))\ny = int(input(\"Enter second number: \"))\nprint(\"Sum of\", x, \"and\", y, \"is\", x + y)",
+            "expectedOutput": "Enter first number: 3\nEnter second number: 2\nSum of 3 and 2 is 5"
+          },
+          {
+            "title": "Division (/), Floor Division (//) & Modulus (%)",
+            "code": "a = 9\nb = 2\nprint(\"Division (/):\", a / b)\nprint(\"Floor Division (//):\", a // b)\nprint(\"Modulus (%):\", a % b)\nprint(\"Exponent (**):\", 2 ** 3)",
+            "expectedOutput": "Division (/): 4.5\nFloor Division (//): 4\nModulus (%): 1\nExponent (**): 8"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting int() or float() around input() before adding numbers (\"3\" + \"2\" gives \"32\").",
+          "Confusing = (assignment) with == (equal-to comparison).",
+          "Confusing / (decimal division) with // (floor division, drops decimal part)."
+        ],
+        "practiceQuestionIds": [
+          "BP01",
+          "BP02"
+        ]
+      },
+      {
+        "id": "ch1_conditionals",
+        "title": "1.2 Conditional Statements (if, if-else, if-elif-else, nested if)",
+        "textbookRef": "pp. 144\u2013148, Sample Prog 2\u20133 (p. 188)",
+        "explanation": "Conditional statements let your program make decisions. Python checks a condition: if it is True, the indented block runs; otherwise elif or else runs. You can also place an if statement inside another if (nested if) for multi-step checks.",
+        "definitions": [
+          {
+            "term": "if statement",
+            "meaning": "Runs a block of code only when its condition is True."
+          },
+          {
+            "term": "if-else statement",
+            "meaning": "Runs one block when True and the else block when False."
+          },
+          {
+            "term": "if-elif-else",
+            "meaning": "Checks multiple conditions in sequence until one is True."
+          },
+          {
+            "term": "Nested if",
+            "meaning": "An if statement placed inside an existing if or else block."
+          }
+        ],
+        "syntax": "if condition1:\n    # runs if condition1 is True\nelif condition2:\n    # runs if condition2 is True\nelse:\n    # runs when all above conditions are False",
+        "examples": [
+          {
+            "title": "Positive, Negative, or Zero (Textbook p. 147)",
+            "code": "user_number = int(input(\"Enter a number: \"))\nif user_number > 0:\n    print(\"The number is positive.\")\nelif user_number == 0:\n    print(\"The number is zero.\")\nelse:\n    print(\"The number is negative.\")",
+            "expectedOutput": "Enter a number: 50\nThe number is positive."
+          },
+          {
+            "title": "Nested if: Citizenship & Voting Age (Textbook p. 148)",
+            "code": "age = int(input(\"Enter your age: \"))\nif age >= 16:\n    print(\"You are eligible for citizenship.\")\n    if age >= 18:\n        print(\"You are eligible to cast a vote.\")\n    else:\n        print(\"You are not eligible to cast vote.\")\nelse:\n    print(\"You are a minor.\")",
+            "expectedOutput": "Enter your age: 15\nYou are a minor."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the colon (:) at the end of if, elif, or else.",
+          "Incorrect indentation (every line inside a block must line up evenly, usually 4 spaces).",
+          "Writing else condition: \u2014 else never takes a condition."
+        ],
+        "practiceQuestionIds": [
+          "BP03",
+          "BP04"
+        ]
+      },
+      {
+        "id": "ch1_loops_lists",
+        "title": "1.3 Iteration (for, while) & Python Lists",
+        "textbookRef": "pp. 148\u2013150, Sample Prog 8\u201310 (pp. 189\u2013190)",
+        "explanation": "Iteration means repeating a task. Use a for loop with range() when you know how many times to repeat, and a while loop when repetition depends on a condition staying True. A Python List stores multiple items (even different types) inside square brackets [ ] in a single variable.",
+        "definitions": [
+          {
+            "term": "Iteration",
+            "meaning": "Repeating a block of code until a condition is satisfied."
+          },
+          {
+            "term": "for loop",
+            "meaning": "Used when the number of repetitions or sequence is known."
+          },
+          {
+            "term": "while loop",
+            "meaning": "Repeats as long as the given condition remains True."
+          },
+          {
+            "term": "range(start, stop, step)",
+            "meaning": "Generates a sequence of numbers up to (not including) stop."
+          },
+          {
+            "term": "List",
+            "meaning": "Built-in data type storing multiple items in one variable using [ ]."
+          }
+        ],
+        "syntax": "for i in range(1, 6):\n    print(i)\n\ncount = 1\nwhile count <= 5:\n    print(count)\n    count += 1\n\nthislist = [\"Computer\", \"Science\", 20, True]",
+        "examples": [
+          {
+            "title": "Even Numbers 1 to 20 with for & range (Sample 10, p. 190)",
+            "code": "for i in range(2, 21, 2):\n    print(i)",
+            "expectedOutput": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+          },
+          {
+            "title": "Sum of First 10 Natural Numbers with while (Sample 9, p. 190)",
+            "code": "total = 0\ni = 1\nwhile i <= 10:\n    total += i\n    i += 1\nprint(\"Sum of first 10 natural numbers:\", total)",
+            "expectedOutput": "Sum of first 10 natural numbers: 55"
+          },
+          {
+            "title": "Python List Example (Textbook p. 150)",
+            "code": "thislist = [\"Computer\", \"Science\", 20, True]\nprint(thislist)\nprint(\"First item:\", thislist[0])\nprint(\"Total items:\", len(thislist))",
+            "expectedOutput": "['Computer', 'Science', 20, True]\nFirst item: Computer\nTotal items: 4"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to update the loop variable (count += 1) in a while loop, causing an infinite loop.",
+          "Expecting range(1, 10) to include 10 \u2014 range stops one before the end value (use range(1, 11))."
+        ],
+        "practiceQuestionIds": [
+          "BP05",
+          "BP06"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch2",
+    "number": 2,
+    "title": "User-Defined Functions & Scope",
+    "textbookRef": "Unit 4, \u00a74.2 (pp. 154\u2013165)",
+    "summary": "Creating functions with def, parameters & arguments, local vs global scope, void/non-void & multiple return values.",
+    "topics": [
+      {
+        "id": "ch2_functions_basics",
+        "title": "2.1 Defining Functions, Parameters & Arguments",
+        "textbookRef": "pp. 154\u2013160, Sample Prog 5 & 11 (pp. 189\u2013190)",
+        "explanation": "A function is a reusable block of code created with the def keyword. Built-in functions like print(), int(), len(), and sum() are always available, while user-defined functions let us break big problems into clean, reusable subprograms. Parameters sit inside the def header; arguments are the actual values passed when calling the function.",
+        "definitions": [
+          {
+            "term": "User-defined function",
+            "meaning": "A reusable block of code defined by the programmer using def."
+          },
+          {
+            "term": "Parameter",
+            "meaning": "Variable listed inside parentheses in the function header."
+          },
+          {
+            "term": "Argument",
+            "meaning": "Actual value passed into a function when calling it."
+          },
+          {
+            "term": "Positional argument",
+            "meaning": "Argument matched strictly by order/position."
+          },
+          {
+            "term": "Default argument",
+            "meaning": "Parameter given a fallback value in the def header (e.g., rate=10)."
+          },
+          {
+            "term": "Keyword argument",
+            "meaning": "Argument passed by parameter name so order can vary."
+          }
+        ],
+        "syntax": "def function_name(param1, param2=10):\n    result = param1 + param2\n    return result\n\n# Calls:\nfunction_name(5, 20)             # Positional\nfunction_name(5)                 # Uses default param2=10\nfunction_name(param2=3, param1=7) # Keyword",
+        "examples": [
+          {
+            "title": "Simple Interest with Default Rate (Sample 11, p. 190)",
+            "code": "def simple_interest(principal, time, rate=10):\n    return (principal * time * rate) / 100\n\np = float(input(\"Enter Principal Amount: \"))\nt = float(input(\"Enter Time in Years: \"))\nprint(\"Simple Interest (default 10%):\", simple_interest(p, t))\nprint(\"Simple Interest (keyword, 12%):\", simple_interest(time=t, rate=12, principal=p))",
+            "expectedOutput": "Enter Principal Amount: 1000\nEnter Time in Years: 2\nSimple Interest (default 10%): 200.0\nSimple Interest (keyword, 12%): 240.0"
+          }
+        ],
+        "commonMistakes": [
+          "Placing a default parameter before a required parameter (e.g., def f(a=10, b): is illegal).",
+          "Forgetting the colon (:) after def function_name(): or forgetting to call the function after defining it."
+        ],
+        "practiceQuestionIds": [
+          "FN01",
+          "FN02",
+          "FN03"
+        ]
+      },
+      {
+        "id": "ch2_scope_return",
+        "title": "2.2 Variable Scope, Void vs Non-Void & Multiple Returns",
+        "textbookRef": "pp. 155\u2013163, Sample Prog 6\u20137 (p. 189)",
+        "explanation": "Variables created inside a function have local scope and exist only while that function runs. Variables created outside all functions have global scope. Non-void functions send a computed result back using return, while void functions perform an action (like printing) and return None. Python functions can also return multiple values separated by commas.",
+        "definitions": [
+          {
+            "term": "Local scope",
+            "meaning": "Variables declared inside a function; accessible only inside that function."
+          },
+          {
+            "term": "Global scope",
+            "meaning": "Variables declared outside functions; accessible throughout the module."
+          },
+          {
+            "term": "Non-void function",
+            "meaning": "A function that returns a computed value using return."
+          },
+          {
+            "term": "Void function",
+            "meaning": "A function that performs an action without returning a value (returns None)."
+          }
+        ],
+        "syntax": "def square_and_cube(n):\n    return n ** 2, n ** 3\n\nsq, cb = square_and_cube(4)  # Tuple unpacking",
+        "examples": [
+          {
+            "title": "Returning Multiple Values (Sample 7, p. 189)",
+            "code": "def square_and_cube(n):\n    return n ** 2, n ** 3\n\nnum = int(input(\"Enter a number: \"))\nsq, cb = square_and_cube(num)\nprint(\"Square:\", sq, \"Cube:\", cb)",
+            "expectedOutput": "Enter a number: 4\nSquare: 16 Cube: 64"
+          },
+          {
+            "title": "Local vs Global Scope & Void Function (pp. 158, 162)",
+            "code": "number = 10  # Global variable\n\ndef add_five():\n    result = number + 5  # Local variable\n    print(\"Inside function:\", result)\n\nret = add_five()\nprint(\"Outside function:\", number)\nprint(\"Void return value:\", ret)",
+            "expectedOutput": "Inside function: 15\nOutside function: 10\nVoid return value: None"
+          }
+        ],
+        "commonMistakes": [
+          "Trying to print a local variable outside the function where it was created (raises NameError).",
+          "Writing code inside a function after return \u2014 statements after return never run."
+        ],
+        "practiceQuestionIds": [
+          "FN04",
+          "FN05",
+          "FN06"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch3",
+    "number": 3,
+    "title": "Libraries, Packages & Turtle Graphics",
+    "textbookRef": "Unit 4, \u00a74.3 & \u00a74.4 (pp. 166\u2013180)",
+    "summary": "Importing standard modules (math, random), modules/libraries/packages, and drawing shapes with Turtle.",
+    "topics": [
+      {
+        "id": "ch3_libraries",
+        "title": "3.1 Modules, Libraries, Packages & import Styles",
+        "textbookRef": "pp. 166\u2013171, Code Practice 8\u20139 (p. 217)",
+        "explanation": "A module is a single Python file of reusable code, a package is a container of modules, and a library is a collection of modules/packages built for specific tasks. Python provides four ways to import libraries such as math (for square roots, pi, trigonometry) and random (for random integers and selections).",
+        "definitions": [
+          {
+            "term": "Module",
+            "meaning": "A smaller, manageable Python file containing functions and variables."
+          },
+          {
+            "term": "Package",
+            "meaning": "A container holding modules/functions for specific tasks."
+          },
+          {
+            "term": "Library",
+            "meaning": "A collection of modules and packages (e.g., math, random, pandas, matplotlib)."
+          }
+        ],
+        "syntax": "import math                  # 1. Entire module: math.sqrt(25)\nfrom math import sqrt        # 2. Specific function: sqrt(25)\nimport datetime as dt        # 3. Module with alias\nfrom math import *           # 4. All functions from module",
+        "examples": [
+          {
+            "title": "Using math & random Libraries (pp. 169\u2013170)",
+            "code": "import math\nimport random\n\nprint(\"Square root of 16 is\", math.sqrt(16))\nprint(\"sin(pi/2) is\", math.sin(math.pi / 2))\nprint(\"Random number (1 to 10):\", random.randint(1, 10))\nprint(\"Random choice:\", random.choice([\"apple\", \"banana\", \"Orange\"]))",
+            "expectedOutput": "Square root of 16 is 4.0\nsin(pi/2) is 1.0\nRandom number (1 to 10): 7\nRandom choice: banana"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the module prefix (e.g., calling sqrt(25) instead of math.sqrt(25)) after using import math.",
+          "Writing invalid syntax like 'from math get sqrt' instead of 'from math import sqrt'."
+        ],
+        "practiceQuestionIds": [
+          "LB01",
+          "LB02"
+        ]
+      },
+      {
+        "id": "ch3_turtle",
+        "title": "3.2 Graphics Using Turtle",
+        "textbookRef": "\u00a74.3.2 (p. 172) & \u00a74.4 (pp. 174\u2013180)",
+        "explanation": "The built-in turtle module lets you draw shapes, lines, and filled polygons using a digital cursor (called a turtle). You can move forward/backward, turn left/right, lift the pen up/down, change colors, fill closed shapes, and choose turtle shapes.",
+        "definitions": [
+          {
+            "term": "forward() / backward()",
+            "meaning": "Moves the turtle forward or backward by a distance."
+          },
+          {
+            "term": "right() / left()",
+            "meaning": "Turns the turtle clockwise or counterclockwise by an angle."
+          },
+          {
+            "term": "penup() / pendown()",
+            "meaning": "Lifts the pen (moves without drawing) or puts it down to draw."
+          },
+          {
+            "term": "fillcolor() / begin_fill() / end_fill()",
+            "meaning": "Sets fill color and fills a closed shape."
+          },
+          {
+            "term": "shape()",
+            "meaning": "Sets cursor shape: arrow, turtle, circle, square, triangle, classic."
+          }
+        ],
+        "syntax": "import turtle\nt = turtle.Turtle()\nt.color(\"blue\")\nt.forward(80)\nt.right(90)\nturtle.done()",
+        "examples": [
+          {
+            "title": "Draw a Square Using a Loop (Textbook p. 172)",
+            "code": "import turtle\ns = turtle.Turtle()\ns.color(\"#58a6ff\")\nfor i in range(4):\n    s.forward(90)\n    s.right(90)\nturtle.done()",
+            "expectedOutput": "[Turtle Canvas renders a 90x90 blue square]"
+          },
+          {
+            "title": "Filled Circle with Color Input (Textbook pp. 178\u2013179)",
+            "code": "import turtle\nt = turtle.Turtle()\nt.fillcolor(\"#3fb950\")\nt.begin_fill()\nt.circle(60)\nt.end_fill()\nturtle.done()",
+            "expectedOutput": "[Turtle Canvas renders a green filled circle of radius 60]"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting turtle.end_fill() after turtle.begin_fill(), so the shape does not get filled.",
+          "Using penup() and forgetting pendown() before drawing the next shape."
+        ],
+        "practiceQuestionIds": [
+          "LB03",
+          "LB04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch4",
+    "number": 4,
+    "title": "Error & Exception Handling",
+    "textbookRef": "Unit 4, \u00a74.5 (pp. 181\u2013187)",
+    "summary": "Syntax, Runtime, and Logical errors; handling exceptions safely using try, except, else, and finally.",
+    "topics": [
+      {
+        "id": "ch4_error_types",
+        "title": "4.1 Errors vs Exceptions (Syntax, Runtime & Logical)",
+        "textbookRef": "pp. 181\u2013183",
+        "explanation": "Program bugs fall into three types of errors: Syntax Errors break Python's grammar rules before running; Runtime Errors happen while running (such as dividing by zero); Logical Errors run without crashing but give the wrong answer. Exceptions are runtime errors that Python detects during execution and allows us to handle.",
+        "definitions": [
+          {
+            "term": "Syntax Error",
+            "meaning": "Violates Python's syntax rules (e.g., missing colon or parenthesis)."
+          },
+          {
+            "term": "Runtime Error",
+            "meaning": "Occurs during program execution (e.g., ZeroDivisionError)."
+          },
+          {
+            "term": "Logical Error",
+            "meaning": "Program runs without crashing, but produces incorrect output."
+          },
+          {
+            "term": "Exception",
+            "meaning": "An error detected during execution that can be caught and handled."
+          }
+        ],
+        "syntax": "# Syntax Error example: if x > 5  (missing ':')\n# Runtime Error example: 10 / 0   (ZeroDivisionError)\n# Logical Error example: avg = a + b / 2  (missing parentheses around a + b)",
+        "examples": [
+          {
+            "title": "Runtime vs Logical Error Demonstration (pp. 182\u2013183)",
+            "code": "# Logical error: forgot parentheses around (a + b)\na = 10\nb = 20\nwrong_avg = a + b / 2\nright_avg = (a + b) / 2\nprint(\"Wrong average:\", wrong_avg)\nprint(\"Correct average:\", right_avg)",
+            "expectedOutput": "Wrong average: 20.0\nCorrect average: 15.0"
+          }
+        ],
+        "commonMistakes": [
+          "Thinking try-except can catch a SyntaxError in the same file \u2014 Python checks syntax before running.",
+          "Writing print(\"Result: {x}\") without the f prefix (prints literal {x} instead of the value, shown on p. 182)."
+        ],
+        "practiceQuestionIds": [
+          "EH01",
+          "EH02"
+        ]
+      },
+      {
+        "id": "ch4_try_except",
+        "title": "4.2 Handling Exceptions: try, except, else & finally",
+        "textbookRef": "pp. 183\u2013185, Practical xviii (p. 228)",
+        "explanation": "Instead of letting an exception crash your program, wrap risky code inside a try block. Use specific except blocks (such as ZeroDivisionError, ValueError, FileNotFoundError) to handle particular problems, an optional else block that runs only if no error happened, and an optional finally block that ALWAYS runs for cleanup.",
+        "definitions": [
+          {
+            "term": "try block",
+            "meaning": "Contains code to test for potential runtime exceptions."
+          },
+          {
+            "term": "except block",
+            "meaning": "Runs if a matching exception occurs inside try."
+          },
+          {
+            "term": "else block",
+            "meaning": "Optional block after except; runs only if try raised NO exception."
+          },
+          {
+            "term": "finally block",
+            "meaning": "Optional block that always executes, whether an exception occurred or not."
+          }
+        ],
+        "syntax": "try:\n    # risky code\nexcept ZeroDivisionError:\n    # handle division by zero\nexcept ValueError:\n    # handle non-numeric input\nelse:\n    # runs only if try succeeded\nfinally:\n    # always runs",
+        "examples": [
+          {
+            "title": "Division with try-except-else-finally (Textbook Fig. 4.37, p. 184)",
+            "code": "try:\n    firstnum = int(input(\"Enter Firstnum: \"))\n    secondnum = int(input(\"Enter secondnum: \"))\n    res = firstnum / secondnum\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter a valid number!\")\nelse:\n    print(\"Result is\", res)\nfinally:\n    print(\"Execution complete.\")",
+            "expectedOutput": "Enter Firstnum: 200\nEnter secondnum: 0\nYou can't divide by zero!\nExecution complete."
+          }
+        ],
+        "commonMistakes": [
+          "Putting input() conversion outside the try block when you want ValueError to be caught.",
+          "Placing else before except \u2014 else must always come after all except blocks."
+        ],
+        "practiceQuestionIds": [
+          "EH03",
+          "EH04",
+          "EH05",
+          "EH06",
+          "EH07",
+          "EH08"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch5",
+    "number": 5,
+    "title": "File Handling",
+    "textbookRef": "Unit 4, \u00a74.6.1\u20134.6.2 (pp. 191\u2013196)",
+    "summary": "File access modes (r, w, a, x, w+), reading & writing methods, with open(), and closing files.",
+    "topics": [
+      {
+        "id": "ch5_modes_writing",
+        "title": "5.1 Opening Files, Access Modes (r, w, a, x) & Writing",
+        "textbookRef": "pp. 191\u2013196, Solved 1\u20132 (p. 211), Code Practice 15 & 17 (pp. 220\u2013221)",
+        "explanation": "Files store data permanently on disk. Use open(filename, mode) or with open(filename, mode) as file: to work with files. Mode 'r' reads an existing file, 'w' writes (creating or overwriting), 'a' appends to the end without erasing, and 'x' creates a new file only if it does not already exist. Always close() files when not using 'with open()'.",
+        "definitions": [
+          {
+            "term": "r (Read-only)",
+            "meaning": "Reads from an existing file; raises FileNotFoundError if missing."
+          },
+          {
+            "term": "w (Write-only)",
+            "meaning": "Creates a new file or overwrites existing contents."
+          },
+          {
+            "term": "a (Append-only)",
+            "meaning": "Creates a file if missing, or adds new data at the end."
+          },
+          {
+            "term": "x (Exclusive create)",
+            "meaning": "Creates a new empty file; raises FileExistsError if it already exists."
+          },
+          {
+            "term": "write() / writelines()",
+            "meaning": "write() writes one string; writelines() writes a list of strings."
+          }
+        ],
+        "syntax": "file = open(\"student.txt\", \"w\")\nfile.write(\"Hello!\\n\")\nfile.close()\n\n# Or automatically closed:\nwith open(\"student.txt\", \"a\") as f:\n    f.write(\"New line\\n\")",
+        "examples": [
+          {
+            "title": "Create, Append & Read Text File (Solved 1\u20133, pp. 211\u2013212)",
+            "code": "file = open(\"example.txt\", \"w\")\nfile.write(\"Hello, this is a new file created using Python file handling.\")\nfile.close()\n\nfile = open(\"example.txt\", \"a\")\nfile.write(\"\\nThis is an appended line.\")\nfile.close()\n\nfile = open(\"example.txt\", \"r\")\nprint(file.read())\nfile.close()",
+            "expectedOutput": "Hello, this is a new file created using Python file handling.\nThis is an appended line."
+          }
+        ],
+        "commonMistakes": [
+          "Opening an existing file in 'w' mode when you wanted 'a' \u2014 'w' erases all old contents immediately.",
+          "Forgetting '\\n' at the end of write() strings, causing lines to stick together."
+        ],
+        "practiceQuestionIds": [
+          "FH01",
+          "FH05",
+          "FH06",
+          "FH09"
+        ]
+      },
+      {
+        "id": "ch5_reading_methods",
+        "title": "5.2 Reading Methods: read(), read(size), readline(), readlines()",
+        "textbookRef": "pp. 193, 196, Code Practice 16 (p. 221)",
+        "explanation": "Python gives four easy ways to read a file opened in 'r' mode: read() gets the whole file, read(size) reads only 'size' characters, readline() reads one line at a time, and readlines() returns a list of all lines. You can also loop directly over the file object using 'for line in file:'.",
+        "definitions": [
+          {
+            "term": "read()",
+            "meaning": "Reads the entire file content as one string."
+          },
+          {
+            "term": "read(size)",
+            "meaning": "Reads the next 'size' characters from the file."
+          },
+          {
+            "term": "readline()",
+            "meaning": "Reads a single line from the file."
+          },
+          {
+            "term": "readlines()",
+            "meaning": "Reads all lines and returns them as a Python list."
+          }
+        ],
+        "syntax": "with open(\"Test.txt\", \"r\") as f:\n    first_10 = f.read(10)\n\nwith open(\"Test.txt\", \"r\") as f:\n    lines = f.readlines()\n    for line in lines:\n        print(line.strip())",
+        "examples": [
+          {
+            "title": "Comparing read(), read(10), readline(), and readlines() (p. 193)",
+            "code": "with open(\"notes_demo.txt\", \"w\") as f:\n    f.write(\"Line 1: Python File Handling\\nLine 2: Reading Methods\\nLine 3: Easy!\")\n\nf = open(\"notes_demo.txt\", \"r\")\nprint(\"First 10 chars:\", f.read(10))\nf.close()\n\nf = open(\"notes_demo.txt\", \"r\")\nprint(\"First line:\", f.readline().strip())\nf.close()\n\nf = open(\"notes_demo.txt\", \"r\")\nprint(\"All lines list:\", f.readlines())\nf.close()",
+            "expectedOutput": "First 10 chars: Line 1: Py\nFirst line: Line 1: Python File Handling\nAll lines list: ['Line 1: Python File Handling\\n', 'Line 2: Reading Methods\\n', 'Line 3: Easy!']"
+          }
+        ],
+        "commonMistakes": [
+          "Calling f.read() twice in a row without reopening or resetting \u2014 the second read() returns empty text because the cursor is at the end.",
+          "Trying to call read() on a file opened in 'w' or 'a' mode."
+        ],
+        "practiceQuestionIds": [
+          "FH02",
+          "FH03",
+          "FH04",
+          "FH07",
+          "FH08",
+          "FH10",
+          "FH11",
+          "FH12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch6",
+    "number": 6,
+    "title": "CSV & Pandas Data Handling",
+    "textbookRef": "Unit 4, \u00a74.6.3 (pp. 196\u2013204)",
+    "summary": "CSV format, built-in csv.reader(), Pandas DataFrame(), read_csv(), .columns, filtering, and to_csv().",
+    "topics": [
+      {
+        "id": "ch6_csv_module",
+        "title": "6.1 CSV Files & Built-in csv.reader()",
+        "textbookRef": "pp. 196\u2013197, Practical ix\u2013x (p. 228)",
+        "explanation": "CSV (Comma Separated Values) files store table data in plain text where each row is a line and values are separated by commas. Python's built-in csv module lets us read CSV files row by row using csv.reader(), where each row comes back as a list of strings.",
+        "definitions": [
+          {
+            "term": "CSV",
+            "meaning": "Comma Separated Values \u2014 plain-text tabular format."
+          },
+          {
+            "term": "csv.reader(csvfile)",
+            "meaning": "Returns an iterable reader object that yields each CSV row as a list."
+          }
+        ],
+        "syntax": "import csv\nwith open(\"data.csv\", \"r\") as csvfile:\n    csv_reader = csv.reader(csvfile)\n    for row in csv_reader:\n        print(row)",
+        "examples": [
+          {
+            "title": "Write & Read a CSV File with csv.reader() (p. 197 & Practical ix)",
+            "code": "import csv\n\n# Create students.csv using standard file writing\nwith open(\"students.csv\", \"w\") as f:\n    f.write(\"Name,Marks\\n\")\n    f.write(\"Aman,78\\n\")\n    f.write(\"Riya,91\\n\")\n    f.write(\"Kabir,64\\n\")\n\nwith open(\"students.csv\", \"r\") as csvfile:\n    csv_reader = csv.reader(csvfile)\n    for row in csv_reader:\n        print(row)",
+            "expectedOutput": "['Name', 'Marks']\n['Aman', '78']\n['Riya', '91']\n['Kabir', '64']"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that values inside row (like row[1]) are strings \u2014 convert with int() or float() before doing math.",
+          "Forgetting to skip the header row (row 0) when calculating totals or averages."
+        ],
+        "practiceQuestionIds": [
+          "CSV01",
+          "CSV02",
+          "CSV03",
+          "CSV04",
+          "CSV05",
+          "CSV06",
+          "CSV07",
+          "CSV08",
+          "CSV09",
+          "CSV10"
+        ]
+      },
+      {
+        "id": "ch6_pandas_read_filter",
+        "title": "6.2 Pandas: read_csv(), .columns, Column Access & Filtering",
+        "textbookRef": "pp. 170\u2013171, 198\u2013199, Code Practice 20\u201323 (pp. 223\u2013224)",
+        "explanation": "Pandas makes reading and analyzing CSV tables much easier. Using pd.read_csv(filename) loads a CSV into a table called a DataFrame. You can inspect headings with .columns, view summary info with .info() or .shape, access a column with df['Column'] or df.Column, and filter matching rows.",
+        "definitions": [
+          {
+            "term": "DataFrame",
+            "meaning": "A two-dimensional table in Pandas with rows and named columns."
+          },
+          {
+            "term": "pd.read_csv()",
+            "meaning": "Reads a CSV file into a Pandas DataFrame."
+          },
+          {
+            "term": "df.columns",
+            "meaning": "Attribute returning the column headings of a DataFrame."
+          },
+          {
+            "term": "df.shape / df.info()",
+            "meaning": "Returns (rows, columns) tuple / prints column summary."
+          }
+        ],
+        "syntax": "import pandas as pd\ndf = pd.read_csv(\"employee.csv\")\nprint(df.columns)\nprint(df['Salary'])\nhigh = df[df['Salary'] > 75000]",
+        "examples": [
+          {
+            "title": "Read CSV, Inspect Columns & Filter (Code Practice 20 & 21, p. 223)",
+            "code": "import pandas as pd\n\ndf = pd.read_csv(\"result.csv\")\nprint(\"Columns:\", df.columns)\nprint(\"Shape:\", df.shape)\n\n# Filter students with Gender 'M' and Computer > 85\nfiltered_df = df[(df['Gender'] == 'M') & (df['Computer'] > 85)]\nprint(\"\\nFiltered Students:\")\nprint(filtered_df)",
+            "expectedOutput": "Columns: Index(['Symbol No', 'Name', 'Gender', 'English', 'Nepali', 'Maths', 'Computer'], dtype='object')\nShape: (5, 7)\n\nFiltered Students:\n   Symbol No   Name Gender  English  Nepali  Maths  Computer\n0       1001  Aarav      M       80      78     88        92\n3       1004  Kiran      M       90      85     93        96"
+          }
+        ],
+        "commonMistakes": [
+          "Using 'and' instead of '&' when combining two Pandas filter conditions, or forgetting parentheses around each condition.",
+          "Misspelling column names (column names are case-sensitive!)."
+        ],
+        "practiceQuestionIds": [
+          "PD03",
+          "PD04",
+          "PD05",
+          "PD07",
+          "PD09"
+        ]
+      },
+      {
+        "id": "ch6_pandas_create_write",
+        "title": "6.3 Pandas: Creating DataFrames & Saving with to_csv()",
+        "textbookRef": "pp. 171, 199\u2013201, Solved 10 (p. 213)",
+        "explanation": "You can build a DataFrame from a Python dictionary of lists, or from a list of rows with a separate columns=header list. Then save it cleanly to a CSV file using df.to_csv(filename, index=False) so Pandas does not add extra row index numbers.",
+        "definitions": [
+          {
+            "term": "pd.DataFrame(data, columns=...)",
+            "meaning": "Creates a DataFrame from a dictionary or list of lists."
+          },
+          {
+            "term": "df.to_csv(filename, index=False)",
+            "meaning": "Writes a DataFrame to CSV; index=False omits row numbers."
+          }
+        ],
+        "syntax": "import pandas as pd\ndata = {'Name': ['Sanskar', 'Aurora'], 'Marks': [82, 95]}\ndf = pd.DataFrame(data)\ndf.to_csv(\"students_out.csv\", sep=',', index=False)",
+        "examples": [
+          {
+            "title": "Create DataFrame from Lists & Dictionary and Save (pp. 200\u2013201)",
+            "code": "import pandas as pd\n\ndata = {\n    'Product': ['Laptop', 'Smartphone', 'Tablet'],\n    'Price': [75000, 15000, 20000],\n    'Quantity': [3, 10, 5]\n}\ndf = pd.DataFrame(data)\nprint(df)\ndf.to_csv('products.csv', index=False)\nprint(\"Data written to products.csv successfully.\")",
+            "expectedOutput": "      Product  Price  Quantity\n0      Laptop  75000         3\n1  Smartphone  15000        10\n2      Tablet  20000         5\nData written to products.csv successfully."
+          }
+        ],
+        "commonMistakes": [
+          "Leaving out index=False in to_csv(), which writes an extra 0, 1, 2 index column into the CSV file.",
+          "Having lists of unequal lengths inside the DataFrame dictionary."
+        ],
+        "practiceQuestionIds": [
+          "PD01",
+          "PD02",
+          "PD06",
+          "PD08",
+          "PD10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch7",
+    "number": 7,
+    "title": "Introduction to Data Visualization",
+    "textbookRef": "Unit 4, \u00a74.7 (pp. 205\u2013213, 225\u2013228)",
+    "summary": "Data visualization concepts, Matplotlib (scatter, bar, pie), Seaborn (lineplot), and Plotly Express.",
+    "topics": [
+      {
+        "id": "ch7_matplotlib",
+        "title": "7.1 Matplotlib Charts (Scatter, Bar, Pie & Labels)",
+        "textbookRef": "pp. 205\u2013207, 212, Practical xiii (p. 228)",
+        "explanation": "Data visualization shows numbers using charts and graphs so trends and patterns are easy to spot. Matplotlib (imported as import matplotlib.pyplot as plt) creates static charts like scatter plots (dots showing relationships), bar charts (rectangular bars for categories), and pie charts (percentage slices).",
+        "definitions": [
+          {
+            "term": "Data Visualization",
+            "meaning": "Representing data visually using charts and graphs."
+          },
+          {
+            "term": "plt.scatter()",
+            "meaning": "Plots dots showing relationship between two variables."
+          },
+          {
+            "term": "plt.bar()",
+            "meaning": "Draws rectangular bars comparing categories."
+          },
+          {
+            "term": "plt.pie()",
+            "meaning": "Draws a circular chart showing percentage share of a whole."
+          },
+          {
+            "term": "plt.title() / xlabel() / ylabel()",
+            "meaning": "Adds chart title and axis labels before plt.show()."
+          }
+        ],
+        "syntax": "import matplotlib.pyplot as plt\nplt.bar(names, marks)\nplt.title(\"Student Marks\")\nplt.xlabel(\"Name\")\nplt.ylabel(\"Marks\")\nplt.show()",
+        "examples": [
+          {
+            "title": "Bar Chart from Stu_data.csv (Textbook Fig. 4.49, p. 207)",
+            "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndata = pd.read_csv(\"Stu_data.csv\")\nplt.bar(data['Name'], data['Marks'])\nplt.title(\"Student Marks Bar Chart\")\nplt.xlabel(\"Name\")\nplt.ylabel(\"Marks\")\nplt.show()",
+            "expectedOutput": "[Renders Bar Chart for Sanskar (62), Sambriddhi (45), Aurora (85)]"
+          },
+          {
+            "title": "Pie Chart Example (Solved Example 7, p. 212)",
+            "code": "import matplotlib.pyplot as plt\n\nlabels = ['A', 'B', 'C', 'D']\nsizes = [20, 30, 25, 25]\nplt.pie(sizes, labels=labels, autopct='%1.1f%%')\nplt.title(\"Pie Chart Example\")\nplt.show()",
+            "expectedOutput": "[Renders Pie Chart with slices A (20%), B (30%), C (25%), D (25%)]"
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting plt.show() at the end so the chart never renders.",
+          "Passing mismatched lengths for x and y lists/columns."
+        ],
+        "practiceQuestionIds": [
+          "VZ01",
+          "VZ02"
+        ]
+      },
+      {
+        "id": "ch7_seaborn_plotly",
+        "title": "7.2 Seaborn & Plotly Express Charts",
+        "textbookRef": "pp. 207\u2013211, Solved 9 (p. 213)",
+        "explanation": "Seaborn is built on top of Matplotlib to make clean statistical charts with less code (like sn.lineplot()). Plotly Express (import plotly.express as px) creates interactive charts where you can hover and zoom, using px.scatter(), px.line(), and px.bar().",
+        "definitions": [
+          {
+            "term": "Seaborn",
+            "meaning": "Statistical plotting library built on Matplotlib (e.g., sn.lineplot())."
+          },
+          {
+            "term": "Plotly Express",
+            "meaning": "Interactive plotting library supporting px.scatter(), px.line(), px.bar()."
+          }
+        ],
+        "syntax": "import plotly.express as px\nfig = px.bar(data, x='Category', y='Value', title='Bar Chart')\nfig.show()",
+        "examples": [
+          {
+            "title": "Plotly Express Bar Chart (Solved Example 9, p. 213)",
+            "code": "import plotly.express as px\nimport pandas as pd\n\ndata = pd.DataFrame({'Category': ['A', 'B', 'C', 'D'], 'Value': [10, 20, 30, 40]})\nfig = px.bar(data, x='Category', y='Value', title=\"Bar Chart Example\")\nfig.show()",
+            "expectedOutput": "[Renders Plotly Bar Chart for Categories A, B, C, D]"
+          }
+        ],
+        "commonMistakes": [
+          "Calling plt.show() on a Plotly figure instead of fig.show().",
+          "Passing a column name string to x or y that does not exist in the DataFrame."
+        ],
+        "practiceQuestionIds": [
+          "VZ03",
+          "VZ04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch8",
+    "number": 8,
+    "title": "Important Series & Combined Challenges",
+    "textbookRef": "Unit 4, Code Practice 11\u201318 (pp. 218\u2013222) & Practicals (pp. 227\u2013228)",
+    "summary": "The textbook series (2, 3, 5, 8, 13, 21, 34...), digit & factorial logic, and multi-concept Class 10 challenges.",
+    "topics": [
+      {
+        "id": "ch8_textbook_series",
+        "title": "8.1 Textbook Series (2, 3, 5, 8, 13, 21, 34...) & Sum",
+        "textbookRef": "Code Practice 11 & 18 (pp. 218, 221\u2013222)",
+        "explanation": "The official Class 10 textbook highlights the series starting at 2 and 3, where every next term is the sum of the previous two terms: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. It can be written either with variables a and b in a loop (Program 11) or with a list and a function (Program 18).",
+        "definitions": [
+          {
+            "term": "Running total",
+            "meaning": "A variable (e.g., total = 0) updated on every loop step to accumulate a sum."
+          },
+          {
+            "term": "Term shifting",
+            "meaning": "Updating a = b and b = next_term after computing next_term = a + b."
+          }
+        ],
+        "syntax": "a = 2\nb = 3\nfor _ in range(8):\n    next_term = a + b\n    a = b\n    b = next_term",
+        "examples": [
+          {
+            "title": "Textbook Series & Sum Using Loop (Code Practice 11, p. 218)",
+            "code": "a = 2\nb = 3\ntotal = a + b\n\nprint(\"Series:\")\nprint(a, b, end=\" \")\n\nfor _ in range(8):\n    next_term = a + b\n    print(next_term, end=\" \")\n    total += next_term\n    a = b\n    b = next_term\n\nprint(\"\\nSum of the series is:\", total)",
+            "expectedOutput": "Series:\n2 3 5 8 13 21 34 55 89 144 \nSum of the series is: 374"
+          },
+          {
+            "title": "Textbook Series Using Function & List (Code Practice 18, pp. 221\u2013222)",
+            "code": "def generate_series(n):\n    series = [2, 3]\n    for i in range(2, n):\n        next_number = series[i - 1] + series[i - 2]\n        series.append(next_number)\n    return series\n\nterms = 10\nseries = generate_series(terms)\nprint(\"Generated Series:\")\nprint(series)\nprint(\"Sum of the series:\", sum(series))",
+            "expectedOutput": "Generated Series:\n[2, 3, 5, 8, 13, 21, 34, 55, 89, 144]\nSum of the series: 374"
+          }
+        ],
+        "commonMistakes": [
+          "Starting the textbook series at 0, 1 instead of 2, 3.",
+          "Updating b = next_term BEFORE a = b, which overwrites b too early.",
+          "Looping 10 times after already printing the first 2 terms (produces 12 terms instead of 10)."
+        ],
+        "practiceQuestionIds": [
+          "SR01",
+          "SR02",
+          "SR03",
+          "SR04",
+          "SR05",
+          "SR06"
+        ]
+      },
+      {
+        "id": "ch8_classic_series",
+        "title": "8.2 Classic Number Programs: Digits, Factorial, Table & Combined Logic",
+        "textbookRef": "Code Practice 12\u201314 (pp. 219\u2013220) & Practicals (pp. 227\u2013228)",
+        "explanation": "Exam and practical questions frequently ask for sum of digits (using % 10 and // 10 in a while loop), multiplication tables (using range(1, 11)), factorial (multiplying 1 to n), and combining loops/functions with file handling, CSV, Pandas, and try-except.",
+        "definitions": [
+          {
+            "term": "num % 10",
+            "meaning": "Extracts the last digit of a positive integer."
+          },
+          {
+            "term": "num // 10",
+            "meaning": "Removes the last digit using floor division."
+          },
+          {
+            "term": "Factorial (n!)",
+            "meaning": "Product of integers from 1 to n (e.g., 5! = 120)."
+          }
+        ],
+        "syntax": "while num > 0:\n    digit = num % 10\n    total = total + digit\n    num = num // 10",
+        "examples": [
+          {
+            "title": "Sum of Digits & Factorial Functions (Code Practice 12 & 14, pp. 219\u2013220)",
+            "code": "def sum_of_digits(num):\n    total = 0\n    while num > 0:\n        digit = num % 10\n        total = total + digit\n        num = num // 10\n    return total\n\ndef find_factorial(n):\n    fact = 1\n    for i in range(1, n + 1):\n        fact = fact * i\n    return fact\n\nprint(\"Sum of digits of 123:\", sum_of_digits(123))\nprint(\"Factorial of 5:\", find_factorial(5))",
+            "expectedOutput": "Sum of digits of 123: 6\nFactorial of 5: 120"
+          }
+        ],
+        "commonMistakes": [
+          "Using / 10 instead of // 10 in sum of digits (causes float values and wrong digit extraction).",
+          "Initializing fact = 0 instead of fact = 1 when computing factorial (anything multiplied by 0 stays 0)."
+        ],
+        "practiceQuestionIds": [
+          "SR07",
+          "SR08",
+          "SR09",
+          "SR10",
+          "CC01",
+          "CC02",
+          "CC03",
+          "CC04",
+          "CC05",
+          "CC06"
+        ]
+      }
+    ]
+  }
+]
