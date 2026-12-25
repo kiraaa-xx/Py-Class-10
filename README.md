@@ -50,28 +50,34 @@ GROQ_API_KEY=gsk_your_groq_api_key_here
 
 ## How to Use the Platform
 
-1. **Dashboard:** View overall syllabus progress, your **8-stage step-by-step learning path**, **Today's Completed Items & Previous Activity History**, quiz scores, and recent saved programs.
-2. **Lessons:** Read simple Class 10 explanations, definitions, syntax, common mistakes, and click **Run** on any textbook example. Mark topics completed as you progress.
+The app has five main sections: **Home**, **Learn**, **Code**, **Practice**, and **Saved**. On laptops they appear in the left sidebar. On phones and small tablets, they appear in a fixed bottom navigation bar.
+
+1. **Home (Dashboard):** View overall syllabus progress, your **8-stage step-by-step learning path**, a dynamic **Up next** card from your track, and recent activity. Use **Continue lesson** to jump back into the course, or **Open playground** to start coding.
+2. **Learn:** Read simple Class 10 explanations, definitions, syntax, common mistakes, and textbook examples. Use **Course contents** to browse stages and topics (sticky sidebar on desktop, expandable panel on mobile). Click **Run** on an example to open it in the Playground, and **Mark completed** as you finish each topic.
 3. **Code Playground:**
-   - **Layout:** Question on the left, code editor in the middle, output on the right, and the AI Tutor panel below.
+   - **Layout:** On wide screens, the workspace has three columns: **Task** (left), **Code** (middle), and **Output** (right). On tablets and phones, use the **Task / Code / Output** tabs; pressing **Run** switches to Output automatically.
+   - **Top actions:** **Run** (or press **F5**), **Save**, and **AI Tutor**. **Reset** sits in the editor toolbar and **Clear** sits in the Output toolbar. Pressing **F5** runs your code right away without reloading the page.
    - **Lesson Selector:** Use the dropdown in the top bar to pick a lesson. The Playground loads that lesson's first incomplete question. **Mark Completed** then moves to the next question in the same lesson, one after another. **Prev** and **Next** move between the lesson's questions. Pick **My Track (Recommended)** to follow your overall track instead.
-   - **Run with F5:** Press **F5** in the Playground to run your code right away. The page does not reload.
-   - **Left (Question):** Active question text, expected output, concepts, lesson progress banner, **Mark Completed**, and Prev / Next buttons.
-   - **Middle (Editor):** CodeMirror 6 Python editor with syntax highlighting, line numbers, and Tab indentation.
-   - **Right (Output):** Tabs for:
+   - **Task panel:** Active question text, expected output, concepts, lesson progress banner, **Mark Completed**, and Prev / Next buttons.
+   - **Editor:** CodeMirror 6 Python editor with syntax highlighting, line numbers, and Tab indentation.
+   - **Output:** Tabs for:
      - **Console:** Live `print()`, interactive `input()` prompt bar, and error tracebacks.
      - **Visual:** Renders **Turtle Graphics** (§4.4) and **Matplotlib / Seaborn / Plotly** charts (§4.7).
      - **Files:** Inspect, create, edit, delete, or reset `.csv` and `.txt` files (such as `employee.csv`, `Stu_data.csv`, `result.csv`, `Test.txt`) right alongside your Pandas / CSV / File Handling code.
-   - **Below (AI Tutor / Groq):** A track-aware chat tutor that gives **very short and simple** answers (about 2 short sentences). Use the input box or quick chips (**What next?**, **Explain**, **Hint**, **Check code**). Keep **Auto-check** enabled to get a short code review after every run: a verdict, one short feedback line, and up to 2 short hints. The animated assistant shows `idle`, `thinking`, `success`, `error`, and `explaining` states.
-4. **Practice Bank:** Filter 61 audited exercises by topic, difficulty (`Basic`, `Intermediate`, `Challenging`), or completion status, and open any exercise directly in the Playground.
-5. **Quizzes & Tests:** Take 5 official textbook-grounded MCQ quizzes (47 questions total) with instant grading, answer explanations, and best-score tracking.
-6. **Saved Programs:** Save your programs with custom names and topics (`data/user_state.json`), reopen and edit them anytime, or delete old scratch programs.
+   - **AI Tutor (Groq):** Opens in a slide-over drawer (right side on desktop, bottom sheet on mobile) from the **AI Tutor** button, the floating **AI Tutor** button on other pages, or the chat form. It is a track-aware tutor that gives **very short and simple** answers (about 2 short sentences). Use the input box or quick chips (**What next?**, **Explain**, **Hint**, **Check code**). Keep **Auto-check** enabled to get a short code review after every run: a verdict, one short feedback line, and up to 2 short hints. When the drawer is closed, the review result appears as a short toast. The animated assistant shows `idle`, `thinking`, `success`, `error`, and `explaining` states.
+4. **Practice:** Two tabs:
+   - **Exercises:** Filter 61 audited exercises by topic, difficulty (`Basic`, `Intermediate`, `Challenging`), or completion status, and open any exercise directly in the Playground.
+   - **Quizzes:** Take 5 official textbook-grounded MCQ quizzes (47 questions total) with instant grading, answer explanations, and best-score tracking.
+5. **Saved Programs:** Save your programs with custom names and topics (`data/user_state.json`), reopen and edit them anytime, or delete old scratch programs. Filter saved programs by topic.
 
 ---
 
 ## UI Notes
+- The interface uses a light, minimalist theme with **blue and yellow** as the main colors. **Green** means Run / success, and **red** means error / delete / danger.
+- It is responsive and mobile-first: desktop shows a sidebar and three-column workspace; phones show a compact top bar, bottom navigation, and tabbed Playground panes.
+- Code editor and output console use a dark navy background for code contrast.
 - All icons use **Font Awesome 6 (Free)**. The files are stored locally in `static/vendor/fontawesome/`, so the icons work offline.
-- The interface uses a simple dark theme defined in `static/css/styles.css`.
+- The CodeMirror editor bundle is built from `editor_entry.js` with `npm run build` into `static/vendor/codemirror.bundle.js`.
 
 ---
 

@@ -37,6 +37,34 @@ window.PyPlayground = (function () {
       .replace(/"/g, '&quot;');
   }
 
+  function difficultyPill(diff) {
+    if (!diff) return '';
+    const d = String(diff).toLowerCase();
+    const cls = d === 'basic' ? 'pill-green' : d === 'intermediate' ? 'pill-yellow' : d === 'challenging' ? 'pill-red' : '';
+    return `<span class="pill ${cls}">${escapeHtml(diff)}</span>`;
+  }
+
+  function isMobileLayout() {
+    return window.matchMedia('(max-width: 1100px)').matches;
+  }
+
+  function setMobilePane(pane) {
+    const name = ['task', 'code', 'output'].includes(pane) ? pane : 'code';
+    const grid = document.getElementById('playgroundGrid');
+    if (grid) grid.dataset.mobilePane = name;
+    document.querySelectorAll('.pg-mobile-tab[data-mobile-pane]').forEach(btn => {
+      const active = btn.dataset.mobilePane === name;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function refreshEditor() {
+    if (editor && typeof editor.requestMeasure === 'function') {
+      editor.requestMeasure();
+    }
+  }
+
   function completedExerciseSet(extraId) {
     const list = (window.PyAppState && window.PyAppState.completedExercises) || [];
     const set = new Set(list);
@@ -151,9 +179,21 @@ window.PyPlayground = (function () {
     document.getElementById('btnClearOutput').addEventListener('click', clearOutput);
     document.getElementById('btnResetStarter').addEventListener('click', () => {
       if (editor) editor.setValue(currentContext.starterCode || '');
+      const ind = document.getElementById('pgSavedIndicator');
+      if (ind) ind.textContent = currentContext.mode === 'question' ? (currentContext.question.topic || 'Question') : 'Scratchpad';
+      if (window.PyToast) window.PyToast.info('Starter code restored');
     });
-    document.getElementById('btnAiReviewNow').addEventListener('click', triggerAiReview);
+    const aiReviewBtn = document.getElementById('btnAiReviewNow');
+    if (aiReviewBtn) aiReviewBtn.addEventListener('click', triggerAiReview);
     document.getElementById('btnChooseQuestion').addEventListener('click', () => onSwitchTaskRequest());
+
+    // Mobile / tablet pane tabs (Task | Code | Output)
+    document.querySelectorAll('.pg-mobile-tab[data-mobile-pane]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setMobilePane(btn.dataset.mobilePane);
+        refreshEditor();
+      });
+    });
     document.getElementById('btnSaveProgram').addEventListener('click', openSaveModal);
     document.getElementById('btnResetSandbox').addEventListener('click', resetSandboxFiles);
     document.getElementById('btnNewSandboxFile').addEventListener('click', () => openFileModal('', ''));
@@ -227,6 +267,8 @@ window.PyPlayground = (function () {
     setCode(currentContext.starterCode);
     renderTaskPanel();
     clearOutput();
+    if (isMobileLayout()) setMobilePane('code');
+    refreshEditor();
     window.PyAssistant.setState('idle');
     if (window.PyAssistant.setPlaceholder) window.PyAssistant.setPlaceholder('Ask a short Python question...');
     window.PyAssistant.renderNeutralPrompt('Write code and press F5 to run.');
@@ -265,6 +307,8 @@ window.PyPlayground = (function () {
     setCode(currentContext.starterCode);
     renderTaskPanel();
     clearOutput();
+    if (isMobileLayout() && !opts.initial) setMobilePane('task');
+    refreshEditor();
     window.PyAssistant.setState('idle');
     if (window.PyAssistant.setPlaceholder) {
       window.PyAssistant.setPlaceholder(`Ask about ${q.id} or any Python question...`);
@@ -298,6 +342,8 @@ window.PyPlayground = (function () {
     setCode(currentContext.starterCode);
     renderTaskPanel();
     clearOutput();
+    if (isMobileLayout()) setMobilePane('task');
+    refreshEditor();
     window.PyAssistant.setState('idle');
     if (window.PyAssistant.setPlaceholder) window.PyAssistant.setPlaceholder('Ask about this example...');
     window.PyAssistant.renderNeutralPrompt('Press F5 to run this example.');
@@ -318,6 +364,8 @@ window.PyPlayground = (function () {
     setCode(prog.code || '');
     renderTaskPanel();
     clearOutput();
+    if (isMobileLayout()) setMobilePane('code');
+    refreshEditor();
     window.PyAssistant.setState('idle');
     if (window.PyAssistant.setPlaceholder) window.PyAssistant.setPlaceholder('Ask about your saved program...');
     window.PyAssistant.renderNeutralPrompt(`Loaded "${prog.name}". Edit and press F5 to run.`);
@@ -413,8 +461,8 @@ window.PyPlayground = (function () {
         body.innerHTML = `
           ${lessonBannerHtml(lesson)}
           <div class="task-top concept-chips">
-            <span class="pill pill-accent"><i class="fa-solid fa-hashtag"></i> ${escapeHtml(q.id)}</span>
-            <span class="pill">${escapeHtml(q.difficulty || 'Practice')}</span>
+            <span class="pill pill-blue"><i class="fa-solid fa-hashtag"></i> ${escapeHtml(q.id)}</span>
+            ${difficultyPill(q.difficulty || 'Practice')}
             <span class="pill">${escapeHtml(q.topic || 'General')}</span>
           </div>
           <h3 class="task-title">${escapeHtml(q.title)}</h3>
@@ -484,8 +532,8 @@ window.PyPlayground = (function () {
     body.innerHTML = `
       ${banner}
       <div class="task-top concept-chips">
-        <span class="pill pill-accent"><i class="fa-solid fa-hashtag"></i> ${escapeHtml(q.id)}</span>
-        <span class="pill">${escapeHtml(q.difficulty || 'Practice')}</span>
+        <span class="pill pill-blue"><i class="fa-solid fa-hashtag"></i> ${escapeHtml(q.id)}</span>
+        ${difficultyPill(q.difficulty || 'Practice')}
         <span class="pill">${escapeHtml(q.topic || 'General')}</span>
       </div>
       <h3 class="task-title">${escapeHtml(q.title)}</h3>
@@ -516,6 +564,9 @@ window.PyPlayground = (function () {
     const data = await res.json();
     if (!data.ok) return;
     onAfterStateChange(data.state);
+    if (window.PyToast) {
+      window.PyToast.success(wasDone ? 'Exercise moved back to practice' : 'Exercise marked completed');
+    }
 
     // Lesson mode: go to the next question of this lesson, one after another.
     if (selectedLessonId !== 'track') {
@@ -634,18 +685,27 @@ window.PyPlayground = (function () {
     const inputForm = document.getElementById('consoleInputForm');
     if (inputForm) inputForm.classList.add('hidden');
     const stage = document.getElementById('visualStage');
-    if (stage) stage.innerHTML = '<p class="muted">Run a Turtle or chart program to see its output here.</p>';
+    if (stage) {
+      stage.innerHTML = `
+        <div class="empty-state compact">
+          <div class="empty-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+          <p>Run a Turtle or chart program to see it here.</p>
+        </div>
+      `;
+    }
     const badge = document.getElementById('visualCountBadge');
     if (badge) {
       badge.textContent = '0';
       badge.classList.add('hidden');
     }
-    setRunStatus('Ready');
+    setRunStatus('Ready', 'ready');
   }
 
-  function setRunStatus(text) {
+  function setRunStatus(text, status) {
     const el = document.getElementById('pgRunStatus');
-    if (el) el.textContent = text;
+    if (!el) return;
+    el.textContent = text;
+    if (status) el.dataset.status = status;
   }
 
   function appendConsole(text, isError = false) {
@@ -674,7 +734,11 @@ window.PyPlayground = (function () {
 
     clearOutput();
     switchBottomTab('console');
-    setRunStatus('Running...');
+    if (isMobileLayout()) {
+      setMobilePane('output');
+      refreshEditor();
+    }
+    setRunStatus('Running...', 'running');
     document.getElementById('btnRunCode').classList.add('hidden');
     document.getElementById('btnStopCode').classList.remove('hidden');
     window.PyAssistant.setState('thinking', 'Running...');
@@ -736,7 +800,7 @@ window.PyPlayground = (function () {
 
       const inputBar = document.getElementById('consoleInputForm');
       if (data.waitingForInput) {
-        setRunStatus('Waiting for input...');
+        setRunStatus('Waiting for input', 'input');
         document.getElementById('consoleInputPrompt').textContent = data.inputPrompt || 'Input:';
         if (inputBar.classList.contains('hidden')) {
           inputBar.classList.remove('hidden');
@@ -746,7 +810,7 @@ window.PyPlayground = (function () {
         }
       } else {
         inputBar.classList.add('hidden');
-        if (!data.done) setRunStatus('Running...');
+        if (!data.done) setRunStatus('Running...', 'running');
       }
 
       if (data.done) {
@@ -777,7 +841,11 @@ window.PyPlayground = (function () {
     document.getElementById('btnRunCode').classList.remove('hidden');
     document.getElementById('btnStopCode').classList.add('hidden');
     document.getElementById('consoleInputForm').classList.add('hidden');
-    setRunStatus(rc === 0 ? 'Done' : `Error (${rc})`);
+    if (rc === 0) {
+      setRunStatus('Done', 'done');
+    } else {
+      setRunStatus(lastStderr.trim() ? `Error (${rc})` : 'Stopped', 'error');
+    }
     if (rc === 0 && !lastStdout.trim() && !lastStderr.trim() && visualItems.length === 0) {
       appendConsole('(Program finished with no output)\n', false);
     }
@@ -877,10 +945,12 @@ window.PyPlayground = (function () {
       `;
       document.getElementById('btnEditThisFile').addEventListener('click', () => openFileModal(data.name, data.content));
       document.getElementById('btnDelThisFile').addEventListener('click', async () => {
+        if (!confirm(`Delete sandbox file "${data.name}"?`)) return;
         await fetch(`/api/sandbox/file?name=${encodeURIComponent(data.name)}`, { method: 'DELETE' });
         selectedSandboxFile = null;
         preview.innerHTML = '<p class="muted">File deleted.</p>';
         refreshSandboxFiles();
+        if (window.PyToast) window.PyToast.success('File deleted');
       });
     } catch (err) {
       preview.textContent = 'Error reading file.';
@@ -893,10 +963,11 @@ window.PyPlayground = (function () {
     selectedSandboxFile = null;
     document.getElementById('sandboxFilePreview').innerHTML = '<p class="muted">Sample data files restored.</p>';
     renderSandboxFiles(data.files || []);
+    if (window.PyToast) window.PyToast.success('Sample data files restored');
   }
 
   function openFileModal(name, content) {
-    document.getElementById('fileModalTitle').textContent = name ? `Edit ${name}` : 'Create Data File';
+    document.getElementById('fileModalTitle').textContent = name ? `Edit ${name}` : 'Create data file';
     document.getElementById('sandboxFileName').value = name || '';
     document.getElementById('sandboxFileContent').value = content || '';
     document.getElementById('fileModal').classList.remove('hidden');
@@ -917,12 +988,13 @@ window.PyPlayground = (function () {
     });
     const data = await res.json();
     if (!data.ok) {
-      alert(data.error || 'Could not save file');
+      if (window.PyToast) window.PyToast.error(data.error || 'Could not save file');
       return;
     }
     closeFileModal();
     renderSandboxFiles(data.files || []);
     previewSandboxFile(data.name);
+    if (window.PyToast) window.PyToast.success(`Saved ${data.name}`);
   }
 
   // ---------- Save program modal ----------
@@ -972,6 +1044,9 @@ window.PyPlayground = (function () {
       renderTaskPanel();
       onAfterStateChange(data.state);
       closeSaveModal();
+      if (window.PyToast) window.PyToast.success(`Saved "${name}"`);
+    } else if (window.PyToast) {
+      window.PyToast.error(data.error || 'Could not save this program');
     }
   }
 
@@ -1001,6 +1076,8 @@ window.PyPlayground = (function () {
     refreshSandboxFiles,
     setTrack,
     getTaskContext,
-    triggerAiReview
+    triggerAiReview,
+    setMobilePane,
+    refreshEditor
   };
 })();

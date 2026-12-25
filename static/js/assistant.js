@@ -30,6 +30,8 @@ window.PyAssistant = (function () {
   function setState(stateName, customLabel) {
     const box = document.getElementById('mascotBox');
     const lbl = document.getElementById('mascotStateLabel');
+    const drawer = document.getElementById('aiDrawer');
+    if (drawer) drawer.dataset.state = stateName;
     if (!box || !lbl) return;
     box.setAttribute('data-state', stateName);
     lbl.textContent = customLabel || STATE_LABELS[stateName] || STATE_LABELS.idle;
@@ -113,10 +115,10 @@ window.PyAssistant = (function () {
       : '';
     const verdictBadge =
       data.verdict === 'pass'
-        ? '<span class="pill pill-success"><i class="fa-solid fa-check"></i> Passed</span>'
+        ? '<span class="pill pill-green"><i class="fa-solid fa-check"></i> Passed</span>'
         : data.verdict === 'error'
-          ? '<span class="pill pill-warn"><i class="fa-solid fa-triangle-exclamation"></i> Fix error</span>'
-          : '<span class="pill pill-accent"><i class="fa-solid fa-lightbulb"></i> Tip</span>';
+          ? '<span class="pill pill-red"><i class="fa-solid fa-triangle-exclamation"></i> Fix error</span>'
+          : '<span class="pill pill-yellow"><i class="fa-solid fa-lightbulb"></i> Tip</span>';
     return `
       <div class="review-card">
         <div class="review-top">
@@ -158,10 +160,8 @@ window.PyAssistant = (function () {
   }
 
   function renderMessages() {
-    const boxes = ['aiChatMessages', 'aiDrawerMessages']
-      .map(id => document.getElementById(id))
-      .filter(Boolean);
-    if (!boxes.length) return;
+    const box = document.getElementById('aiChatMessages');
+    if (!box) return;
 
     let html;
     if (!messages.length && !busy) {
@@ -177,16 +177,13 @@ window.PyAssistant = (function () {
         `;
       }
     }
-    boxes.forEach(box => {
-      box.innerHTML = html;
-      box.scrollTop = box.scrollHeight;
-    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
   }
 
   function setTrack(track) {
     currentTrack = track || null;
     const textEl = document.getElementById('aiTrackContextText');
-    const drawerTextEl = document.getElementById('aiDrawerTrackText');
     let trackText = 'Loading your track...';
     const t = currentTrack;
     if (t) {
@@ -200,16 +197,13 @@ window.PyAssistant = (function () {
       }
     }
     if (textEl) textEl.textContent = trackText;
-    if (drawerTextEl) drawerTextEl.textContent = trackText;
 
     if (!messages.length) renderMessages();
   }
 
   function setPlaceholder(text) {
-    ['aiChatInput', 'aiDrawerInput'].forEach(id => {
-      const input = document.getElementById(id);
-      if (input) input.placeholder = text || DEFAULT_PLACEHOLDER;
-    });
+    const input = document.getElementById('aiChatInput');
+    if (input) input.placeholder = text || DEFAULT_PLACEHOLDER;
   }
 
   function renderNeutralPrompt(message) {
@@ -234,7 +228,6 @@ window.PyAssistant = (function () {
   async function refreshStatus() {
     const line = document.getElementById('aiProviderLine');
     const mini = document.getElementById('sidebarAiStatus');
-    const title = document.getElementById('aiPanelTitle');
     try {
       const res = await fetch('/api/ai/status');
       aiStatus = await res.json();
@@ -242,21 +235,25 @@ window.PyAssistant = (function () {
         const providerName = { groq: 'Groq', openai: 'OpenAI', gemini: 'Gemini' }[String(aiStatus.provider || '').toLowerCase()]
           || String(aiStatus.provider || 'AI');
         if (line) line.textContent = `${providerName} · ${aiStatus.model}`;
-        if (title) title.innerHTML = `<i class="fa-solid fa-robot"></i> AI Tutor / ${escapeHtml(providerName)}`;
         if (mini) {
           mini.classList.add('connected');
-          mini.innerHTML = `<span class="dot"></span><span>AI: ${escapeHtml(providerName)} ready</span>`;
+          mini.classList.remove('offline');
+          mini.innerHTML = `<span class="dot"></span><span>AI Tutor ready · ${escapeHtml(providerName)}</span>`;
         }
       } else {
         if (line) line.textContent = 'AI not configured';
-        if (title) title.innerHTML = '<i class="fa-solid fa-robot"></i> AI Tutor';
         if (mini) {
           mini.classList.remove('connected');
-          mini.innerHTML = '<span class="dot"></span><span>AI: Not configured</span>';
+          mini.innerHTML = '<span class="dot"></span><span>AI not configured</span>';
         }
       }
     } catch (err) {
       if (line) line.textContent = 'AI unreachable';
+      if (mini) {
+        mini.classList.remove('connected');
+        mini.classList.add('offline');
+        mini.innerHTML = '<span class="dot"></span><span>AI unreachable</span>';
+      }
     }
     return aiStatus;
   }
@@ -275,24 +272,36 @@ window.PyAssistant = (function () {
     return { code: '', mode: 'free', task: null };
   }
 
+  function isDrawerOpen() {
+    const drawer = document.getElementById('aiDrawer');
+    return Boolean(drawer && !drawer.classList.contains('hidden'));
+  }
+
   function openDrawer(options = {}) {
     const drawer = document.getElementById('aiDrawer');
+    const backdrop = document.getElementById('aiBackdrop');
     if (!drawer) return;
     drawer.classList.remove('hidden');
-    if (options.prefill) {
-      const input = document.getElementById('aiDrawerInput');
-      if (input) input.value = options.prefill;
-    }
-    if (options.focus !== false) {
-      const input = document.getElementById('aiDrawerInput');
-      if (input) input.focus();
-    }
+    drawer.setAttribute('aria-hidden', 'false');
+    if (backdrop) backdrop.classList.remove('hidden');
+    document.body.classList.add('drawer-open');
+    const input = document.getElementById('aiChatInput');
+    if (input && options.prefill) input.value = options.prefill;
     renderMessages();
+    if (options.focus !== false && input) {
+      window.setTimeout(() => input.focus(), 60);
+    }
   }
 
   function closeDrawer() {
     const drawer = document.getElementById('aiDrawer');
-    if (drawer) drawer.classList.add('hidden');
+    const backdrop = document.getElementById('aiBackdrop');
+    if (drawer) {
+      drawer.classList.add('hidden');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) backdrop.classList.add('hidden');
+    document.body.classList.remove('drawer-open');
   }
 
   function askAboutCurrentTask(prompt) {
@@ -423,6 +432,9 @@ window.PyAssistant = (function () {
           content: data.error || 'Could not review the code. Try again.'
         });
         renderMessages();
+        if (!isDrawerOpen() && window.PyToast) {
+          window.PyToast.error(data.error || 'AI review is unavailable right now.');
+        }
         return data;
       }
 
@@ -433,6 +445,12 @@ window.PyAssistant = (function () {
         review: data
       });
       renderMessages();
+      if (!isDrawerOpen() && window.PyToast) {
+        window.PyToast.show(
+          data.summary || 'AI Tutor reviewed your code — open AI Tutor to see tips.',
+          data.verdict === 'pass' ? 'success' : 'info'
+        );
+      }
       return data;
     } catch (err) {
       busy = false;
@@ -451,24 +469,23 @@ window.PyAssistant = (function () {
     if (initialized) return;
     initialized = true;
 
-    const bindForm = (formId, inputId) => {
-      const form = document.getElementById(formId);
-      if (!form) return;
+    const form = document.getElementById('aiChatForm');
+    if (form) {
       form.addEventListener('submit', e => {
         e.preventDefault();
-        const input = document.getElementById(inputId);
+        const input = document.getElementById('aiChatInput');
         const val = input ? input.value.trim() : '';
         if (!val || busy) return;
         if (input) input.value = '';
+        if (!isDrawerOpen()) openDrawer({ focus: false });
         sendMessage(val);
       });
-    };
-    bindForm('aiChatForm', 'aiChatInput');
-    bindForm('aiDrawerForm', 'aiDrawerInput');
+    }
 
     document.querySelectorAll('.quick-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.dataset.action === 'review') {
+          if (!isDrawerOpen()) openDrawer({ focus: false });
           if (window.PyPlayground && typeof window.PyPlayground.triggerAiReview === 'function') {
             window.PyPlayground.triggerAiReview();
           }
@@ -476,9 +493,7 @@ window.PyAssistant = (function () {
         }
         const prompt = btn.dataset.prompt || btn.textContent.trim();
         if (busy) return;
-        const pgView = document.getElementById('view-playground');
-        const inPlaygroundChips = btn.closest('#quickPrompts') && pgView && pgView.classList.contains('active');
-        if (!inPlaygroundChips) openDrawer({ focus: false });
+        if (!isDrawerOpen()) openDrawer({ focus: false });
         sendMessage(prompt);
       });
     });
@@ -486,18 +501,25 @@ window.PyAssistant = (function () {
     const clearBtn = document.getElementById('btnClearChat');
     if (clearBtn) clearBtn.addEventListener('click', clearChat);
 
+    const toggleDrawer = () => {
+      if (isDrawerOpen()) closeDrawer();
+      else openDrawer({ focus: true });
+    };
+
     const fab = document.getElementById('aiFab');
-    if (fab) fab.addEventListener('click', () => {
-      const drawer = document.getElementById('aiDrawer');
-      if (drawer && drawer.classList.contains('hidden')) openDrawer({ focus: true });
-      else closeDrawer();
-    });
+    if (fab) fab.addEventListener('click', toggleDrawer);
+
+    const aiTutorBtn = document.getElementById('btnAiTutor');
+    if (aiTutorBtn) aiTutorBtn.addEventListener('click', toggleDrawer);
 
     const closeBtn = document.getElementById('closeAiDrawer');
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
 
+    const backdrop = document.getElementById('aiBackdrop');
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape' && isDrawerOpen()) closeDrawer();
     });
 
     renderMessages();
