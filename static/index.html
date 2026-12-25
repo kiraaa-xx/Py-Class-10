@@ -7,6 +7,21 @@
   <meta name="description" content="PyClass 10 — a simple, friendly Class 10 Python learning platform for Unit 4." />
   <title>PyClass 10 — Learn Python, one step at a time</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M21 24l-8 8 8 8M43 24l8 8-8 8M36 18l-8 28' fill='none' stroke='%23facc15' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    // Apply the saved theme before first paint to avoid a light flash.
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('pyclass10_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+          if (savedTheme === 'dark') {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0a1222');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
@@ -43,6 +58,15 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <span class="theme-toggle-label">
+            <i class="fa-solid fa-moon theme-icon-dark" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun theme-icon-light" aria-hidden="true"></i>
+            <span class="theme-text-dark">Dark mode</span>
+            <span class="theme-text-light">Light mode</span>
+          </span>
+          <span class="theme-switch" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+        </button>
         <div class="sidebar-progress">
           <div class="sidebar-progress-head">
             <span>Course progress</span>
@@ -65,7 +89,13 @@
         <div class="brand-mark" aria-hidden="true"><i class="fa-brands fa-python"></i></div>
         <div class="brand-title">PyClass 10</div>
       </div>
-      <span class="mobile-unit-pill">Unit 4 · Python</span>
+      <div class="mobile-header-right">
+        <span class="mobile-unit-pill">Unit 4 · Python</span>
+        <button type="button" class="icon-btn theme-icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <i class="fa-solid fa-moon theme-icon-dark" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun theme-icon-light" aria-hidden="true"></i>
+        </button>
+      </div>
     </header>
 
     <main class="main-area" id="mainContent">

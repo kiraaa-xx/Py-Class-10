@@ -1049,6 +1049,56 @@ window.PyToast = (function () {
     return { code: '', mode: viewName, task: null };
   }
 
+  // ---------- Theme (light / dark) ----------
+  const THEME_KEY = 'pyclass10_theme';
+
+  function getStoredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === 'dark' || saved === 'light' ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    const root = document.documentElement;
+    if (next === 'dark') {
+      root.dataset.theme = 'dark';
+    } else {
+      root.dataset.theme = 'light';
+    }
+
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    }
+
+    const isDark = next === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', 'Dark mode');
+      btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    });
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#0a1222' : '#1d4ed8');
+
+    document.dispatchEvent(new CustomEvent('pyclass:themechange', { detail: { theme: next } }));
+    return next;
+  }
+
+  function initTheme() {
+    const initial = getStoredTheme() || (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    applyTheme(initial, false);
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark', true);
+      });
+    });
+  }
+
   window.PyApp = {
     refreshTrack,
     getTrack: () => currentTrack,
@@ -1057,11 +1107,15 @@ window.PyToast = (function () {
     openRecommendedQuestion,
     switchView,
     openPracticeTab: setPracticeTab,
-    getPracticeTab: () => practiceTab
+    getPracticeTab: () => practiceTab,
+    getTheme: () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'),
+    setTheme: (theme) => applyTheme(theme, true)
   };
 
   // ---------- Bootstrap ----------
   async function bootstrap() {
+    initTheme();
+
     const [currRes, stateRes] = await Promise.all([
       fetch('/api/curriculum'),
       fetch('/api/state')

@@ -73,7 +73,8 @@ The app has five main sections: **Home**, **Learn**, **Code**, **Practice**, and
 ---
 
 ## UI Notes
-- The interface uses a light, minimalist theme with **blue and yellow** as the main colors. **Green** means Run / success, and **red** means error / delete / danger.
+- The interface uses a minimalist design with **blue and yellow** as the main colors in both **light** and **dark** themes. **Green** means Run / success, and **red** means error / delete / danger.
+- Switch themes with the **Dark mode / Light mode** toggle in the desktop sidebar footer or the sun/moon button in the mobile top bar. The choice is saved in the browser (`localStorage`) and applied before first paint, so there is no light flash on reload.
 - It is responsive and mobile-first: desktop shows a sidebar and three-column workspace; phones show a compact top bar, bottom navigation, and tabbed Playground panes.
 - Code editor and output console use a dark navy background for code contrast.
 - All icons use **Font Awesome 6 (Free)**. The files are stored locally in `static/vendor/fontawesome/`, so the icons work offline.
