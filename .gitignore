@@ -26,3 +26,4 @@ sandbox/notes.txt
 # Local tooling / test artifacts
 .reticle/
 .playwright-mcp/
+.vercel/

@@ -55,6 +55,9 @@
         <button type="button" class="nav-btn" data-view="programs">
           <i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>Saved</span>
         </button>
+        <button type="button" class="nav-btn" data-view="about">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Guide &amp; About</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -378,6 +381,121 @@
         </div>
         <div class="programs-grid" id="savedProgramsGrid"></div>
       </section>
+
+      <!-- 6. GUIDE & ABOUT -->
+      <section class="view" id="view-about" aria-labelledby="aboutTitle">
+        <div class="view-header">
+          <div>
+            <span class="eyebrow">Help &amp; info</span>
+            <h1 id="aboutTitle">Guide &amp; About</h1>
+            <p class="subtitle">How to use PyClass 10, how to add your own Groq API key, and who made this platform.</p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <section class="panel guide-card" aria-labelledby="guideHowTitle">
+            <div class="panel-header">
+              <h2 id="guideHowTitle"><i class="fa-solid fa-compass" aria-hidden="true"></i> How to use the app</h2>
+              <span class="pill pill-yellow">Quick guide</span>
+            </div>
+            <ol class="guide-steps">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong>Learn</strong>
+                  <p>Open <b>Learn</b> to read short Unit 4 lessons with examples. Tap <b>Mark completed</b> when you finish a topic.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong>Code</strong>
+                  <p>Use the <b>Code</b> playground to write and run Python. Press <b>Run</b> (or <b>F5</b>) to see output. On mobile, switch between the <b>Task</b>, <b>Code</b>, and <b>Output</b> tabs.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong>Practice</strong>
+                  <p>Solve <b>Exercises</b> and take short <b>Quizzes</b>. Your progress and best quiz scores are saved automatically.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">4</span>
+                <div>
+                  <strong>Saved programs</strong>
+                  <p>Tap <b>Save</b> in the playground to keep a program. Open it again anytime from <b>Saved</b>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">5</span>
+                <div>
+                  <strong>AI Tutor</strong>
+                  <p>After you add your own Groq API key, use the <b>AI Tutor</b> to ask short questions and check your code.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="panel guide-card guide-key-card" aria-labelledby="guideKeyTitle">
+            <div class="panel-header">
+              <h2 id="guideKeyTitle"><i class="fa-solid fa-key" aria-hidden="true"></i> Add your own Groq API key</h2>
+              <span class="pill" id="groqKeyPill">No key saved</span>
+            </div>
+            <p class="guide-lead">The AI Tutor uses <strong>your own free Groq API key</strong>. Each user adds their own key. Your key is saved only in this browser on this device and is never stored on the server.</p>
+            <ol class="guide-steps compact">
+              <li>
+                <span class="guide-step-num">1</span>
+                <div>
+                  <strong>Open the Groq website</strong>
+                  <p>Go to <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> and sign in or create a free account at <a href="https://groq.com" target="_blank" rel="noopener noreferrer">groq.com</a>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">2</span>
+                <div>
+                  <strong>Create an API key</strong>
+                  <p>Click <b>Create API Key</b>, give it any name, then copy the key. It starts with <code>gsk_</code>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-step-num">3</span>
+                <div>
+                  <strong>Paste it here</strong>
+                  <p>Paste the key below and tap <b>Save key</b>. The AI Tutor turns on right away.</p>
+                </div>
+              </li>
+            </ol>
+            <form class="key-form" id="groqKeyForm" autocomplete="off">
+              <label class="key-field" for="groqApiKeyInput">
+                <span>Your Groq API key</span>
+                <input type="password" id="groqApiKeyInput" placeholder="gsk_..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="groqKeyStatus" />
+              </label>
+              <div class="key-form-actions">
+                <button type="submit" class="btn btn-primary" id="btnSaveGroqKey"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save key</button>
+                <button type="button" class="btn btn-ghost-danger" id="btnRemoveGroqKey"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Remove key</button>
+              </div>
+              <p class="key-status" id="groqKeyStatus" role="status">No key saved yet.</p>
+            </form>
+            <p class="guide-footnote"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> On phones, a floating AI bubble appears once your key is saved.</p>
+          </section>
+
+          <section class="panel guide-card guide-about-card" aria-labelledby="guideAboutTitle">
+            <div class="panel-header">
+              <h2 id="guideAboutTitle"><i class="fa-solid fa-heart" aria-hidden="true"></i> About us</h2>
+              <span class="pill pill-blue">Credits</span>
+            </div>
+            <div class="about-credit">
+              <div class="about-logo" aria-hidden="true"><i class="fa-brands fa-python"></i></div>
+              <div>
+                <h3>PyClass 10</h3>
+                <p>A simple Class 10 Unit 4 Python learning platform.</p>
+              </div>
+            </div>
+            <p class="about-made">Made by <strong>Krish Chand</strong> and other AI tools.</p>
+          </section>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -397,6 +515,9 @@
     </button>
     <button type="button" class="bottom-nav-btn" data-view="programs">
       <i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>Saved</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-view="about">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Guide</span>
     </button>
   </nav>
 
@@ -496,6 +617,12 @@
         </div>
       </div>
       <button type="button" class="icon-btn icon-btn-ghost" id="closeAiDrawer" aria-label="Close AI Tutor"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="ai-setup-note hidden" id="aiSetupNote">
+      <i class="fa-solid fa-key" aria-hidden="true"></i>
+      <span>Add your own Groq API key to use the AI Tutor.</span>
+      <button type="button" class="link-btn" id="btnGoToGuide">Open Guide</button>
     </div>
 
     <div class="ai-tools-row">

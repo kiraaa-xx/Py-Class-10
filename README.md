@@ -18,39 +18,25 @@ Then open **http://127.0.0.1:5050** in your browser.
 
 ---
 
-## How to Configure Your Groq API Key (AI Tutor)
+## How to Add Your Own Groq API Key (AI Tutor)
 
-The AI Tutor panel in the Playground uses a **secure backend adapter** (`ai_adapter.py`) so your API key is never exposed in frontend JavaScript. The backend shares your live learning track with the AI and exposes it at `/api/track`. Responses and code reviews are kept very short and simple for Class 10 students.
+Every user adds their **own free Groq API key** inside the app:
 
-### Option A: Windows Environment Variable (Recommended)
-In PowerShell (current session):
-```powershell
-$env:GROQ_API_KEY="gsk_your_groq_api_key_here"
-python app.py
-```
-Or permanently in Windows Command Prompt:
-```cmd
-setx GROQ_API_KEY "gsk_your_groq_api_key_here"
-```
-*(Reopen your terminal after `setx` so the new environment variable is loaded.)*
+1. Open **Guide & About** in the sidebar (or **Guide** in the mobile bottom bar).
+2. Open **https://console.groq.com/keys** (or the Groq website at **https://groq.com**) and sign in or create a free account.
+3. Click **Create API Key**, copy the key (it starts with `gsk_`), paste it into **Your Groq API key**, and tap **Save key**.
 
-### Option B: Local `.env` File
-Create a file named `.env` inside `class10_python_platform/` with:
-```env
-GROQ_API_KEY=gsk_your_groq_api_key_here
-# Optional: override the auto-selected model
-# GROQ_MODEL=openai/gpt-oss-20b
-```
-*(If `GROQ_MODEL` is not set, `ai_adapter.py` automatically queries Groq's `/models` endpoint and selects an available chat model for your key.)*
+The key is saved only in that user's browser (`localStorage` on their device) and sent to the local backend with each AI request as the `X-Groq-Api-Key` header. It is **never written to `data/user_state.json`**, prompts, logs, or returned back by the API. Each user on a different browser/device has their own separate key. Removing the key in **Guide & About** turns the AI Tutor off for that browser.
 
-### Alternative Providers
-`ai_adapter.py` also supports `OPENAI_API_KEY` and `GEMINI_API_KEY` if `GROQ_API_KEY` is not set. If no key is configured, the platform honestly reports `AI: Not Configured` instead of faking responses.
+The backend shares the student's live learning track with the AI and exposes it at `/api/track`. Responses and code reviews are kept very short and simple for Class 10 students. If no personal key is added, the platform honestly reports `AI not configured` instead of faking responses.
+
+> Server-wide env keys (`GROQ_API_KEY`, etc.) are ignored by default so one key is not shared by every user. For a single-user local setup, set `ALLOW_SERVER_AI_KEY=1` in `.env` to use server env keys as a fallback.
 
 ---
 
 ## How to Use the Platform
 
-The app has five main sections: **Home**, **Learn**, **Code**, **Practice**, and **Saved**. On laptops they appear in the left sidebar. On phones and small tablets, they appear in a fixed bottom navigation bar.
+The app has six main sections: **Home**, **Learn**, **Code**, **Practice**, **Saved**, and **Guide & About**. On laptops they appear in the left sidebar. On phones and small tablets, they appear in a fixed bottom navigation bar.
 
 1. **Home (Dashboard):** View overall syllabus progress, your **8-stage step-by-step learning path**, a dynamic **Up next** card from your track, and recent activity. Use **Continue lesson** to jump back into the course, or **Open playground** to start coding.
 2. **Learn:** Read simple Class 10 explanations, definitions, syntax, common mistakes, and textbook examples. Use **Course contents** to browse stages and topics (sticky sidebar on desktop, expandable panel on mobile). Click **Run** on an example to open it in the Playground, and **Mark completed** as you finish each topic.
@@ -69,6 +55,10 @@ The app has five main sections: **Home**, **Learn**, **Code**, **Practice**, and
    - **Exercises:** Filter 61 audited exercises by topic, difficulty (`Basic`, `Intermediate`, `Challenging`), or completion status, and open any exercise directly in the Playground.
    - **Quizzes:** Take 5 official textbook-grounded MCQ quizzes (47 questions total) with instant grading, answer explanations, and best-score tracking.
 5. **Saved Programs:** Save your programs with custom names and topics (`data/user_state.json`), reopen and edit them anytime, or delete old scratch programs. Filter saved programs by topic.
+6. **Guide & About:** Read a quick guide to using the app, add or remove your own Groq API key (with links to `console.groq.com/keys` and `groq.com`), and see the About us section. On phones, a floating circular **AI bubble** appears after a key is added and replaces the desktop pill button; it stays hidden when no key is saved.
+
+### About Us
+PyClass 10 is made by **Krish Chand** and other AI tools.
 
 ---
 
@@ -77,8 +67,31 @@ The app has five main sections: **Home**, **Learn**, **Code**, **Practice**, and
 - Switch themes with the **Dark mode / Light mode** toggle in the desktop sidebar footer or the sun/moon button in the mobile top bar. The choice is saved in the browser (`localStorage`) and applied before first paint, so there is no light flash on reload.
 - It is responsive and mobile-first: desktop shows a sidebar and three-column workspace; phones show a compact top bar, bottom navigation, and tabbed Playground panes.
 - Code editor and output console use a dark navy background for code contrast.
-- All icons use **Font Awesome 6 (Free)**. The files are stored locally in `static/vendor/fontawesome/`, so the icons work offline.
-- The CodeMirror editor bundle is built from `editor_entry.js` with `npm run build` into `static/vendor/codemirror.bundle.js`.
+- All icons use **Font Awesome 6 (Free)**. The files are stored locally in `public/vendor/fontawesome/`, so the icons work offline.
+- The CodeMirror editor bundle is built from `editor_entry.js` with `npm run build` into `public/vendor/codemirror.bundle.js`.
+
+---
+
+## Deploy to Vercel
+
+The project is ready to deploy as a **Flask** app on Vercel:
+
+- `app.py` defines the Flask `app` entrypoint at the project root.
+- `requirements.txt` lists Python dependencies (`Flask`, `pandas`).
+- `vercel.json` sets the Flask framework preset, `maxDuration: 30`, and bundles `public/**`, `data/**`, and `runner_harness.py` with the function.
+- `public/` (HTML, CSS, JS, Font Awesome, CodeMirror) is served from Vercel's CDN.
+- On Vercel, the app automatically writes runtime state and sandbox files to `/tmp/pyclass10` because the project folder is read-only.
+
+### Deploy steps
+1. Push this folder to GitHub/GitLab/Bitbucket (or use the Vercel CLI).
+2. In Vercel, **Add New → Project**, import the repository, and keep **Framework Preset: Flask** with no build command.
+3. Deploy. No environment variables are required for AI — every user saves their own Groq API key in the browser via **Guide & About**.
+4. Optionally set `PYCLASS_RUN_TIMEOUT` (seconds, default `8`) to change the serverless code-run limit, or `ALLOW_SERVER_AI_KEY=1` to allow server env keys as a shared fallback.
+
+### Serverless notes
+- **State persistence:** Vercel functions have an ephemeral `/tmp`. Saved progress, programs, and sandbox files persist on a warm instance but can reset on a cold start or another instance. Use a database/external storage if you need durable cross-instance user state.
+- **Code execution:** On Vercel, quick programs run synchronously and return output right away; programs that need `input()` work while the same warm instance handles the follow-up poll/input requests. Locally, interactive execution stays fully asynchronous.
+- Local `.env` files are ignored by git and `.vercelignore`; configure any optional variables in the Vercel dashboard instead.
 
 ---
 

@@ -11,13 +11,36 @@ window.PyAssistant = (function () {
 
   const DEFAULT_HINT = 'Ask a short question about your lesson or code.';
   const DEFAULT_PLACEHOLDER = 'Ask a short Python question...';
+  const GROQ_KEY_STORAGE = 'pyclass10_groq_api_key';
 
-  let aiStatus = { configured: false, provider: null, model: null, message: '' };
+  let aiStatus = { configured: false, provider: null, model: null, keySource: null, message: '' };
   let currentTrack = null;
   let messages = []; // { role: 'user'|'assistant', content, review?, error? }
   let busy = false;
   let initialized = false;
   let emptyHint = DEFAULT_HINT;
+
+  function getUserGroqKey() {
+    try {
+      return (localStorage.getItem(GROQ_KEY_STORAGE) || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function storeUserGroqKey(key) {
+    try {
+      if (key) localStorage.setItem(GROQ_KEY_STORAGE, key);
+      else localStorage.removeItem(GROQ_KEY_STORAGE);
+    } catch (e) {}
+  }
+
+  function aiHeaders(extra) {
+    const headers = Object.assign({}, extra || {});
+    const key = getUserGroqKey();
+    if (key) headers['X-Groq-Api-Key'] = key;
+    return headers;
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -225,26 +248,63 @@ window.PyAssistant = (function () {
     renderMessages();
   }
 
+  function renderKeyUi() {
+    const input = document.getElementById('groqApiKeyInput');
+    const pill = document.getElementById('groqKeyPill');
+    const status = document.getElementById('groqKeyStatus');
+    const removeBtn = document.getElementById('btnRemoveGroqKey');
+    const key = getUserGroqKey();
+    if (input && document.activeElement !== input) input.value = key;
+    if (pill) {
+      pill.textContent = key ? 'Key saved' : 'No key saved';
+      pill.className = `pill ${key ? 'pill-green' : 'pill-slate'}`;
+    }
+    if (removeBtn) removeBtn.disabled = !key;
+    if (status) {
+      if (key) {
+        const ready = Boolean(aiStatus && aiStatus.configured);
+        const model = ready && aiStatus.model ? ` (${aiStatus.model})` : '';
+        status.textContent = ready
+          ? `Key saved on this device. AI Tutor is ready${model}.`
+          : 'Key saved on this device.';
+        status.className = 'key-status ok';
+      } else {
+        status.textContent = 'No key saved yet. Add your key to turn on the AI Tutor.';
+        status.className = 'key-status';
+      }
+    }
+  }
+
+  function updateAiUi() {
+    const configured = Boolean(aiStatus && aiStatus.configured);
+    document.body.classList.toggle('ai-ready', configured);
+    const setupNote = document.getElementById('aiSetupNote');
+    if (setupNote) setupNote.classList.toggle('hidden', configured);
+    renderKeyUi();
+  }
+
   async function refreshStatus() {
     const line = document.getElementById('aiProviderLine');
     const mini = document.getElementById('sidebarAiStatus');
     try {
-      const res = await fetch('/api/ai/status');
+      const res = await fetch('/api/ai/status', { headers: aiHeaders() });
       aiStatus = await res.json();
       if (aiStatus.configured) {
         const providerName = { groq: 'Groq', openai: 'OpenAI', gemini: 'Gemini' }[String(aiStatus.provider || '').toLowerCase()]
           || String(aiStatus.provider || 'AI');
-        if (line) line.textContent = `${providerName} · ${aiStatus.model}`;
+        const usesUserKey = aiStatus.keySource === 'user';
+        if (line) line.textContent = `${usesUserKey ? 'Your Groq key' : providerName} · ${aiStatus.model}`;
         if (mini) {
           mini.classList.add('connected');
           mini.classList.remove('offline');
           mini.innerHTML = `<span class="dot"></span><span>AI Tutor ready · ${escapeHtml(providerName)}</span>`;
         }
       } else {
-        if (line) line.textContent = 'AI not configured';
+        if (line) line.textContent = 'Add your Groq key in Guide & About';
         if (mini) {
           mini.classList.remove('connected');
-          mini.innerHTML = '<span class="dot"></span><span>AI not configured</span>';
+          mini.classList.remove('offline');
+          mini.innerHTML = '<span class="dot"></span><span>Add Groq key in Guide</span>';
         }
       }
     } catch (err) {
@@ -255,6 +315,7 @@ window.PyAssistant = (function () {
         mini.innerHTML = '<span class="dot"></span><span>AI unreachable</span>';
       }
     }
+    updateAiUi();
     return aiStatus;
   }
 
@@ -321,7 +382,7 @@ window.PyAssistant = (function () {
       messages.push({
         role: 'assistant',
         error: true,
-        content: 'AI is not configured. Add GROQ_API_KEY and restart the server.'
+        content: 'AI is not configured. Add your own Groq API key in the Guide & About section.'
       });
       renderMessages();
       return;
@@ -342,7 +403,7 @@ window.PyAssistant = (function () {
       const task = snapshot.task || null;
       const res = await fetch('/api/ai/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: aiHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           message: text,
           history,
@@ -397,7 +458,7 @@ window.PyAssistant = (function () {
       messages.push({
         role: 'assistant',
         error: true,
-        content: 'AI is not configured. Add GROQ_API_KEY and restart the server.'
+        content: 'AI is not configured. Add your own Groq API key in the Guide & About section.'
       });
       renderMessages();
       return null;
@@ -411,7 +472,7 @@ window.PyAssistant = (function () {
     try {
       const res = await fetch('/api/ai/review', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: aiHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           code,
           questionTitle: questionTitle || '',
@@ -518,16 +579,77 @@ window.PyAssistant = (function () {
     const backdrop = document.getElementById('aiBackdrop');
     if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
+    const goToGuide = document.getElementById('btnGoToGuide');
+    if (goToGuide) {
+      goToGuide.addEventListener('click', () => {
+        closeDrawer();
+        if (window.PyApp && typeof window.PyApp.switchView === 'function') {
+          window.PyApp.switchView('about');
+        }
+      });
+    }
+
+    const keyForm = document.getElementById('groqKeyForm');
+    if (keyForm) {
+      keyForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const input = document.getElementById('groqApiKeyInput');
+        const status = document.getElementById('groqKeyStatus');
+        const raw = input ? input.value.trim() : '';
+        const showError = msg => {
+          if (status) {
+            status.textContent = msg;
+            status.className = 'key-status error';
+          }
+          if (window.PyToast) window.PyToast.error(msg);
+        };
+        if (!raw) {
+          showError('Paste your Groq API key first.');
+          return;
+        }
+        if (/\s/.test(raw)) {
+          showError('Paste only the API key, with no spaces.');
+          return;
+        }
+        if (raw.length > 256) {
+          showError('That key looks too long. Copy it again from Groq.');
+          return;
+        }
+        if (!raw.startsWith('gsk_')) {
+          showError('Groq API keys start with gsk_. Copy the full key from console.groq.com/keys.');
+          return;
+        }
+        storeUserGroqKey(raw);
+        if (input) input.value = raw;
+        await refreshStatus();
+        if (window.PyToast) window.PyToast.success('Your Groq API key is saved on this device.');
+      });
+    }
+
+    const removeKeyBtn = document.getElementById('btnRemoveGroqKey');
+    if (removeKeyBtn) {
+      removeKeyBtn.addEventListener('click', async () => {
+        storeUserGroqKey('');
+        const input = document.getElementById('groqApiKeyInput');
+        if (input) input.value = '';
+        await refreshStatus();
+        if (window.PyToast) window.PyToast.info('Your Groq API key was removed from this device.');
+      });
+    }
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && isDrawerOpen()) closeDrawer();
     });
 
+    renderKeyUi();
     renderMessages();
   }
 
   return {
     init,
     refreshStatus,
+    getUserGroqKey,
+    hasUserKey: () => Boolean(getUserGroqKey()),
     setState,
     setTrack,
     setPlaceholder,

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Local CodeMirror 6 bundle for Class 10 Python Learning Platform",
   "scripts": {
-    "build": "esbuild editor_entry.js --bundle --format=iife --global-name=CM6 --outfile=static/vendor/codemirror.bundle.js --minify"
+    "build": "esbuild editor_entry.js --bundle --format=iife --global-name=CM6 --outfile=public/vendor/codemirror.bundle.js --minify"
   },
   "dependencies": {
     "@codemirror/commands": "^6.6.0",

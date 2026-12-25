@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.bak
+node_modules/
+sandbox/
+.reticle/
+.playwright-mcp/
+START_PLATFORM.bat

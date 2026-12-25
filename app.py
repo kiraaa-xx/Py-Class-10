@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -25,12 +26,28 @@ from flask import Flask, jsonify, request, send_from_directory
 
 from ai_adapter import chat_with_tutor, get_ai_status, review_student_code
 
+# Vercel/AWS Lambda functions have a read-only project directory and a writable /tmp.
+IS_SERVERLESS = bool(
+    os.environ.get("VERCEL")
+    or os.environ.get("VERCEL_ENV")
+    or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+)
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-SANDBOX_DIR = BASE_DIR / "sandbox"
-STATIC_DIR = BASE_DIR / "static"
-STATE_FILE = DATA_DIR / "user_state.json"
+STATIC_DIR = BASE_DIR / "public"
 HARNESS_PATH = BASE_DIR / "runner_harness.py"
+
+if IS_SERVERLESS:
+    RUNTIME_DIR = Path(tempfile.gettempdir()) / "pyclass10"
+    STATE_DIR = RUNTIME_DIR
+    SANDBOX_DIR = RUNTIME_DIR / "sandbox"
+else:
+    STATE_DIR = DATA_DIR
+    SANDBOX_DIR = BASE_DIR / "sandbox"
+
+STATE_FILE = STATE_DIR / "user_state.json"
+RUN_SYNC_TIMEOUT = float(os.environ.get("PYCLASS_RUN_TIMEOUT", "8"))
 
 
 def _load_local_env() -> None:
@@ -51,7 +68,18 @@ def _load_local_env() -> None:
 
 _load_local_env()
 
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+def _user_groq_api_key() -> str:
+    """Read the current user's Groq key from the request header (never stored)."""
+    key = (request.headers.get("X-Groq-Api-Key") or "").strip()
+    if not key or len(key) > 256 or any(ch.isspace() for ch in key):
+        return ""
+    return key
+
+
+if not IS_SERVERLESS:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+STATE_DIR.mkdir(parents=True, exist_ok=True)
 SANDBOX_DIR.mkdir(parents=True, exist_ok=True)
 
 app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="")
@@ -717,16 +745,52 @@ def api_run_start():
     threading.Thread(target=_stream_stderr, args=(run_obj, proc), daemon=True).start()
     threading.Thread(target=_wait_process, args=(run_obj, proc, script_path), daemon=True).start()
 
+    # Serverless platforms may freeze the instance after the response is sent, so
+    # wait for quick programs to finish before replying. Interactive programs
+    # return as soon as input() is requested and keep the session for polling.
+    if IS_SERVERLESS:
+        deadline = time.time() + RUN_SYNC_TIMEOUT
+        timed_out = False
+        while time.time() < deadline:
+            with run_obj["lock"]:
+                if run_obj["done"] or run_obj["waiting_for_input"]:
+                    break
+            time.sleep(0.05)
+        with run_obj["lock"]:
+            still_running = not run_obj["done"] and not run_obj["waiting_for_input"]
+        if still_running:
+            timed_out = True
+            try:
+                proc.kill()
+            except Exception:
+                pass
+            with run_obj["lock"]:
+                run_obj["waiting_for_input"] = False
+                run_obj["stderr_chunks"].append(
+                    f"\n[Program stopped after {RUN_SYNC_TIMEOUT:g}s time limit]\n"
+                )
+            wait_until = time.time() + 1.0
+            while time.time() < wait_until:
+                with run_obj["lock"]:
+                    if run_obj["done"]:
+                        break
+                time.sleep(0.02)
+            with run_obj["lock"]:
+                if not run_obj["done"]:
+                    run_obj["done"] = True
+                    run_obj["returncode"] = -9
+        result = _collect_run_output(run_obj, run_id)
+        result["ok"] = True
+        result["timedOut"] = timed_out
+        if result["done"]:
+            with _runs_lock:
+                _runs.pop(run_id, None)
+        return jsonify(result)
+
     return jsonify({"ok": True, "runId": run_id})
 
 
-@app.route("/api/run/poll/<run_id>", methods=["GET"])
-def api_run_poll(run_id: str):
-    with _runs_lock:
-        run_obj = _runs.get(run_id)
-    if not run_obj:
-        return jsonify({"ok": False, "error": "Execution session not found."}), 404
-
+def _collect_run_output(run_obj: Dict[str, Any], run_id: str) -> Dict[str, Any]:
     with run_obj["lock"]:
         stdout = "".join(run_obj["stdout_chunks"])
         stderr = "".join(run_obj["stderr_chunks"])
@@ -739,8 +803,8 @@ def api_run_poll(run_id: str):
         done = run_obj["done"]
         rc = run_obj["returncode"]
 
-    return jsonify({
-        "ok": True,
+    return {
+        "runId": run_id,
         "stdout": stdout,
         "stderr": stderr,
         "visuals": visuals,
@@ -749,7 +813,22 @@ def api_run_poll(run_id: str):
         "done": done,
         "returncode": rc,
         "sandboxFiles": _list_sandbox_files() if done else None,
-    })
+    }
+
+
+@app.route("/api/run/poll/<run_id>", methods=["GET"])
+def api_run_poll(run_id: str):
+    with _runs_lock:
+        run_obj = _runs.get(run_id)
+    if not run_obj:
+        return jsonify({"ok": False, "error": "Execution session not found."}), 404
+
+    result = _collect_run_output(run_obj, run_id)
+    result["ok"] = True
+    if result["done"]:
+        with _runs_lock:
+            _runs.pop(run_id, None)
+    return jsonify(result)
 
 
 @app.route("/api/run/input/<run_id>", methods=["POST"])
@@ -850,7 +929,7 @@ def api_sandbox_reset():
 
 @app.route("/api/ai/status", methods=["GET"])
 def api_ai_status():
-    return jsonify(get_ai_status())
+    return jsonify(get_ai_status(_user_groq_api_key()))
 
 
 @app.route("/api/ai/review", methods=["POST"])
@@ -866,6 +945,7 @@ def api_ai_review():
         stderr=str(payload.get("stderr", "")),
         expected_concepts=payload.get("expectedConcepts") or [],
         track_context=_track_context_text(track, state),
+        groq_api_key=_user_groq_api_key(),
     )
     if result.get("ok"):
         q_title = str(payload.get("questionTitle", "")).strip() or "Playground Code"
@@ -933,6 +1013,7 @@ def api_ai_chat():
         messages,
         track_context=track_context,
         student_context="\n".join(context_lines),
+        groq_api_key=_user_groq_api_key(),
     )
     return jsonify(result)
 

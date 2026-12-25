@@ -755,11 +755,79 @@ window.PyPlayground = (function () {
         finishRunUI(1);
         return;
       }
+      // Serverless deployments return the finished program (or first input wait)
+      // directly in the /api/run/start response.
+      if (data.done) {
+        activeRunId = data.runId || null;
+        await applyRunData(data);
+        return;
+      }
       activeRunId = data.runId;
-      pollTimer = setInterval(pollRun, 120);
+      if (data.waitingForInput) {
+        await applyRunData(data);
+        pollTimer = setInterval(pollRun, 200);
+      } else {
+        pollTimer = setInterval(pollRun, 120);
+      }
     } catch (err) {
       appendConsole('Network error: ' + err.message + '\n', true);
       finishRunUI(1);
+    }
+  }
+
+  async function applyRunData(data) {
+    if (data.stdout) {
+      lastStdout += data.stdout;
+      appendConsole(data.stdout, false);
+    }
+    if (data.stderr) {
+      lastStderr += data.stderr;
+      appendConsole(data.stderr, true);
+    }
+
+    if (data.visuals && data.visuals.length) {
+      const stage = document.getElementById('visualStage');
+      if (visualItems.length === 0) stage.innerHTML = '';
+      data.visuals.forEach(v => {
+        visualItems.push(v);
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<div class="muted-xs" style="margin-bottom:4px;text-align:center;">${escapeHtml(v.title || 'Visual Output')}</div>${v.svg}`;
+        stage.appendChild(wrap);
+      });
+      const badge = document.getElementById('visualCountBadge');
+      badge.textContent = String(visualItems.length);
+      badge.classList.remove('hidden');
+      switchBottomTab('visual');
+    }
+
+    const inputBar = document.getElementById('consoleInputForm');
+    if (data.waitingForInput) {
+      setRunStatus('Waiting for input', 'input');
+      document.getElementById('consoleInputPrompt').textContent = data.inputPrompt || 'Input:';
+      if (inputBar.classList.contains('hidden')) {
+        inputBar.classList.remove('hidden');
+        const fld = document.getElementById('consoleInputField');
+        fld.value = '';
+        fld.focus();
+      }
+    } else {
+      inputBar.classList.add('hidden');
+      if (!data.done) setRunStatus('Running...', 'running');
+    }
+
+    if (data.done) {
+      if (data.sandboxFiles) renderSandboxFiles(data.sandboxFiles);
+      else refreshSandboxFiles();
+      finishRunUI(data.returncode);
+
+      const autoCheck = document.getElementById('chkAutoAiReview');
+      if (autoCheck && autoCheck.checked && window.PyAssistant.isConfigured()) {
+        await triggerAiReview();
+      } else if (data.returncode !== 0 || lastStderr.trim()) {
+        window.PyAssistant.setState('error', 'Needs a fix');
+      } else {
+        window.PyAssistant.setState('success', 'Looks good!');
+      }
     }
   }
 
@@ -770,63 +838,11 @@ window.PyPlayground = (function () {
       const res = await fetch(`/api/run/poll/${runId}`);
       const data = await res.json();
       if (!data.ok) {
+        appendConsole((data.error || 'Execution session not found. Please run again.') + '\n', true);
         finishRunUI(1);
         return;
       }
-
-      if (data.stdout) {
-        lastStdout += data.stdout;
-        appendConsole(data.stdout, false);
-      }
-      if (data.stderr) {
-        lastStderr += data.stderr;
-        appendConsole(data.stderr, true);
-      }
-
-      if (data.visuals && data.visuals.length) {
-        const stage = document.getElementById('visualStage');
-        if (visualItems.length === 0) stage.innerHTML = '';
-        data.visuals.forEach(v => {
-          visualItems.push(v);
-          const wrap = document.createElement('div');
-          wrap.innerHTML = `<div class="muted-xs" style="margin-bottom:4px;text-align:center;">${escapeHtml(v.title || 'Visual Output')}</div>${v.svg}`;
-          stage.appendChild(wrap);
-        });
-        const badge = document.getElementById('visualCountBadge');
-        badge.textContent = String(visualItems.length);
-        badge.classList.remove('hidden');
-        switchBottomTab('visual');
-      }
-
-      const inputBar = document.getElementById('consoleInputForm');
-      if (data.waitingForInput) {
-        setRunStatus('Waiting for input', 'input');
-        document.getElementById('consoleInputPrompt').textContent = data.inputPrompt || 'Input:';
-        if (inputBar.classList.contains('hidden')) {
-          inputBar.classList.remove('hidden');
-          const fld = document.getElementById('consoleInputField');
-          fld.value = '';
-          fld.focus();
-        }
-      } else {
-        inputBar.classList.add('hidden');
-        if (!data.done) setRunStatus('Running...', 'running');
-      }
-
-      if (data.done) {
-        if (data.sandboxFiles) renderSandboxFiles(data.sandboxFiles);
-        else refreshSandboxFiles();
-        finishRunUI(data.returncode);
-
-        const autoCheck = document.getElementById('chkAutoAiReview');
-        if (autoCheck && autoCheck.checked && window.PyAssistant.isConfigured()) {
-          await triggerAiReview();
-        } else if (data.returncode !== 0 || lastStderr.trim()) {
-          window.PyAssistant.setState('error', 'Needs a fix');
-        } else {
-          window.PyAssistant.setState('success', 'Looks good!');
-        }
-      }
+      await applyRunData(data);
     } catch (err) {
       finishRunUI(1);
     }
